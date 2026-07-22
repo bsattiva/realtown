@@ -1,0 +1,439 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.5/staging' branch; Version is '6000.5.3f1 (c2eb47b3a2a9) revision 12774215'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26200) Enterprise' Language: 'en' Physical Memory: 32487 MB
+BatchMode: 0, IsHumanControllingUs: 1, StartBugReporterOnCrash: 1, Is64bit: 1
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Maxim.Karpov" at "2026-07-13T17:02:06.1213401Z"
+System  architecture: x64
+Process architecture: x64
+Date: 2026-07-13T17:02:06Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 2500, path: "C:/Program Files/Unity 6000.5.3f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.1+9fbee8e
+  Session Id:              292acdd15c48418d996563bab6973d54
+  Correlation Id:          5eebde68890f190ed91ae7ddceb79357
+  External correlation Id: 830007690537140912
+  Machine Id:              DSduoHF1gFNjuVX03ei1+pWKS9E=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Maxim.Karpov" (connect: 0.00s, validation: 0.00s, handshake: 0.27s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Maxim.Karpov-notifications" at "2026-07-13T17:02:06.3962911Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 9071486715795-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.29s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity 6000.5.3f1\Editor\Unity.exe
+-projectpath
+C:\Users\Maxim.Karpov\projects\real-world\newest-real
+-useHub
+Successfully changed project path to: C:\Users\Maxim.Karpov\projects\real-world\newest-real
+C:/Users/Maxim.Karpov/projects/real-world/newest-real
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=0"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Player connection [42452]  Target information:
+
+Player connection [42452]  * "[IP] 172.16.194.98 [Port] 55505 [Flags] 2 [Guid] 612151145 [EditorId] 612151145 [Version] 1048832 [Id] WindowsEditor(7,UK-7WLR6G3) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [42452]  * "[IP] 172.27.128.1 [Port] 55505 [Flags] 2 [Guid] 612151145 [EditorId] 612151145 [Version] 1048832 [Id] WindowsEditor(7,UK-7WLR6G3) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [42452]  * "[IP] 192.168.1.127 [Port] 55505 [Flags] 2 [Guid] 612151145 [EditorId] 612151145 [Version] 1048832 [Id] WindowsEditor(7,UK-7WLR6G3) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [42452] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [42452] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-15776" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Artifact Garbage Collection - Removed 55 unused hashed content files
+Initialize engine version: 6000.5.3f1 (c2eb47b3a2a9)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity 6000.5.3f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Maxim.Karpov/projects/real-world/newest-real/Assets
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA RTX A2000 Laptop GPU
+[D3D12 Device Filter] Driver Version: 32.0.15.9636
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 3965 MB
+[D3D12 Device Filter] Processor Count: 16
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA RTX A2000 Laptop GPU (ID=0x25b8)
+    Vendor:          NVIDIA
+    VRAM:            3965 MB
+    App VRAM Budget: 3370 MB
+    Driver:          32.0.15.9636
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity 6000.5.3f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity 6000.5.3f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity 6000.5.3f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity 6000.5.3f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56776
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity 6000.5.3f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity 6000.5.3f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 1.384640 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.680 seconds
+Domain Reload Profiling: 8864ms
+	BeginReloadAssembly (820ms)
+		CreateAndSetChildDomain (15ms)
+	RebuildCommonClasses (8ms)
+	RebuildNativeTypeToScriptingClass (667ms)
+	initialDomainReloadingComplete (1896ms)
+	LoadAllAssembliesAndSetupDomain (4788ms)
+		LoadAssemblies (821ms)
+		AnalyzeDomain (4646ms)
+			TypeCache.Refresh (4643ms)
+				TypeCache.ScanAssembly (3928ms)
+	FinalizeReload (684ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (4ms)
+			BeforeProcessingInitializeOnLoad (161ms)
+			ProcessInitializeOnLoadAttributes (152ms)
+			ProcessInitializeOnLoadMethodAttributes (233ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 37 packages:
+  Built-in packages:
+    com.unity.multiplayer.center@1.0.1 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.multiplayer.center@b860850997d0)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\Maxim.Karpov\projects\real-world\newest-real\Library\PackageCache\com.unity.modules.hierarchycore)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.05 seconds
+Starting: C:\Program Files\Unity 6000.5.3f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Maxim.Karpov/projects/real-world/newest-real
+ExitCode: 4 Duration: 0s266ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aE-inputdata.json
+*** Tundra requires additional run (0.18 seconds), 0 items updated, 168 evaluated
+Starting: C:\Program Files\Unity 6000.5.3f1\Editor\Data\netcorerun\netcorerun.exe "C:\Program Files\Unity 6000.5.3f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aE.dag.json" "Library/Bee/1900b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: C:/Users/Maxim.Karpov/projects/real-world/newest-real
+ExitCode: 0 Duration: 4s558ms
+Starting: C:\Program Files\Unity 6000.5.3f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Maxim.Karpov/projects/real-world/newest-real
+ExitCode: 0 Duration: 10s
+Finished compiling graph: 172 nodes, 658 flattened edges (646 ToBuild, 4 ToUse), maximum node priority 24
+[155/169    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.dll.mvfrm.rsp
+[156/169    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.dll.mvfrm.rsp
+[157/169    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.rsp
+[158/169    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.rsp
+[159/169    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_F41268C3486A60C1.mvfrm
+[160/169    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.dll.mvfrm
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.dll (+2 others) [CacheMiss 56192578da3e3db081c41e1ad4727c6200000000000000000000000000000006]
+[161/169    3s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.dll (+2 others) [CacheWrite 56192578da3e3db081c41e1ad4727c6200000000000000000000000000000006]
+[162/169    0s] CopyFiles Library/ScriptAssemblies/Unity.Multiplayer.Center.Common.pdb
+[164/169    0s] CopyFiles Library/ScriptAssemblies/Unity.Multiplayer.Center.Common.dll
+[165/169    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.dll.mvfrm
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.dll (+2 others) [CacheMiss a4edf4e0fea41bfddba3e7666f344dc500000000000000000000000000000006]
+[166/169    4s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.dll (+2 others) [CacheWrite a4edf4e0fea41bfddba3e7666f344dc500000000000000000000000000000006]
+[167/169    0s] CopyFiles Library/ScriptAssemblies/Unity.Multiplayer.Center.Editor.pdb
+[168/169    0s] CopyFiles Library/ScriptAssemblies/Unity.Multiplayer.Center.Editor.dll
+*** Tundra build success (10.69 seconds), 13 items updated, 169 evaluated
+Total cache size 5127799
+Total cache size after purge 5127799, took 00:00:00.0162106
+AssetDatabase: script compilation time: 18.185649s
+Begin MonoManager ReloadAssembly
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.622 seconds
+Domain Reload Profiling: 1165ms
+	BeginReloadAssembly (286ms)
+		DisableScriptedObjects (28ms)
+		CreateAndSetChildDomain (48ms)
+	RebuildCommonClasses (11ms)
+	RebuildNativeTypeToScriptingClass (21ms)
+	initialDomainReloadingComplete (67ms)
+	LoadAllAssembliesAndSetupDomain (154ms)
+		LoadAssemblies (181ms)
+		AnalyzeDomain (15ms)
+			TypeCache.Refresh (9ms)
+			BuildScriptInfoCaches (3ms)
+	FinalizeReload (626ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (116ms)
+			ProcessInitializeOnLoadAttributes (149ms)
+			ProcessInitializeOnLoadMethodAttributes (119ms)
+			AfterProcessingInitializeOnLoad (10ms)
+		AwakeInstancesAfterBackupRestoration (38ms)
+Starting new worker id: 0 with log in C:/Users/Maxim.Karpov/projects/real-world/newest-real/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=faf8dfbf72653ff408329cdd519d620b): Total: 20.734 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=1760 ms
+		Asset DB Callback time: managed=30 ms, native=129 ms
+		Scripting: domain reloads=1, domain reload time=592 ms, compile time=18190 ms, other=32 ms
+		Project Asset Count: scripts=113, non-scripts=81
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 142.513ms
+	ApplyChangesToAssetFolders: 0.978ms
+	Scan: 353.632ms
+	Collect global state as custom dependencies: 6.763ms
+	CategorizeScriptCompilationAssets: 0.711ms
+	ProcessAssetsWithTransientArtifactChanges: 1.281ms
+	CategorizeAssets: 2.854ms
+	CompileScripts: 18189.898ms
+	ImportOutOfDateAssets: 655.900ms (627.886ms without children)
+		UnloadImportedAssets: 0.123ms
+		ImportSchedulerStart: 27.845ms
+	PostProcessAllAssets: 30.416ms
+		MonoPostProcessAllAssets: 30.301ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 10.221ms
+			SyncVS.PostprocessSyncProject 1.875ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.240ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.128ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.439ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.353ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.268ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.129ms
+	UnloadStreamsBegin: 3.286ms
+	GenerateScriptTypeHashes: 1.002ms
+	GenerateScriptTypeSerializationHashes: 1.963ms
+	Untracked: 1334.478ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.07 seconds
+Scanning for USB devices : 2.429ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-newest-real
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 76 unused Assets / (0.5 MB). Loaded Objects now: 728.
+Memory consumption went from 206.1 MB to 205.6 MB.
+Total: 5.806600 ms (FindLiveObjects: 0.060800 ms CreateObjectMapping: 0.019700 ms MarkObjects: 5.422100 ms  DeleteObjects: 0.297400 ms)
+
+[LAYOUT] About to load C:/Users/Maxim.Karpov/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt, keepMainWindow=False
+Worker ready: AssetImportWorkerHW0 0
+[LAYOUT] About to save layout C:\Users\Maxim.Karpov\projects\real-world\newest-real\UserSettings\Layouts\default-6000.dwlt
+[LAYOUT] About to save layout C:/Users/Maxim.Karpov/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt
+[MODES] ModeService[default].InitializeCurrentMode
+[MODES] ModeService[default].RaiseModeChanged(default, default)
+This project uses Input Manager, which is marked for deprecation. To manage input in your project, use the <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest">Input System package</a> instead.
+Launching Unity Hub...
+<RI> Initializing input.
+<RI> Input initialized.
+[Project] Loading completed in 70.362 seconds
+	Project init time: 				57.084 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.214 seconds
+		Asset Database init time: 		0.443 seconds
+		Global illumination init time: 	0.035 seconds
+		Assemblies load time: 			30.830 seconds
+		Unity extensions init time: 	0.001 seconds
+		Asset Database refresh time: 	20.735 seconds
+	Scene opening time: 			12.767 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1783962196411,"processId":15776,"projectLoad":70.3623155,"projectInit":57.0843898,"templateInit":0.0,"packageManagerInit":0.2137328,"assetDatabaseInit":0.4429027,"globalIlluminationInit":0.0348035,"assembliesLoad":30.8301681,"unityExtensionsInit":0.0013812,"assetDatabaseRefresh":20.734513,"sceneOpening":12.7670928}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1783962196412,"processId":15776,"editorVersion":"6000.5.3f1 (c2eb47b3a2a9)","branch":"6000.5/staging","buildType":"Release","platform":"Windows"}
+[Licensing::Client] Successfully resolved entitlement details
+Asset Pipeline Refresh (id=248e62fd18bcf0d4b9f8ca7be488c729): Total: 0.115 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+[Licensing::Client] Successfully resolved entitlement details
+Dynamic Batching is deprecated and will be removed in a future release. Use GPU Instancing instead. Disable Dynamic Batching in Project Settings > Player > Other Settings to remove this warning.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.PlayerSettingsBatchingWarning:WarnIfDynamicBatchingEnabled ()
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+Created GICache directory at C:/Users/Maxim.Karpov/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.041s, timestamps: [81.985 - 82.026]
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated access token: "vN8fVTcV"... (expires: 2026-07-13T19:02:59Z)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+TrimDiskCacheJob: Current cache size 0mb
+Start Indexing on Editor startup
+[Indexing] Starting Initial Indexing for Assets
+Asset Pipeline Refresh (id=e5b68a822f86fe04986c019c5dd262a8): Total: 0.148 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Starting new worker id: 1 with log in C:/Users/Maxim.Karpov/projects/real-world/newest-real/Logs/AssetImportWorkerHW1.log
+[Worker0] Imported GUID: 23032f4383e95e772bce465c5896d0fd - Path: Packages/com.unity.modules.terrain/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '71dd3b04b98525b5725240faa6823e78') in 0.3185494 seconds
+Starting new worker id: 2 with log in C:/Users/Maxim.Karpov/projects/real-world/newest-real/Logs/AssetImportWorkerHW2.log
+[Worker0] Imported GUID: 8a752aaaadd2410dd9a84e01c1bace9f - Path: Packages/com.unity.modules.uielements/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'f86fe7a68cc5634605b7b0ab2ab23f9d') in 0.0374614 seconds
+[Worker0] Imported GUID: 54407f5deee4439eb1885bee01956e9c - Path: Packages/com.unity.multiplayer.center/Editor/Analytics/AnalyticsUtils.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'f727d921ce8cbf2eaca57f537a3a4606') in 0.1163953 seconds
+[Worker0] Imported GUID: 1bd8e2f47a6c4478ab8f0ade7687e79b - Path: Packages/com.unity.multiplayer.center/Common/IOnboardingSection.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'e0c60798006132af80eb239c80ed3e53') in 0.0191261 seconds
+[Worker0] Imported GUID: be13c398521e3c1ad21fb9da30ab2ab6 - Path: Packages/com.unity.modules.imgui/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '78176dc552d5c8478ed9765230fed8ef') in 0.0347271 seconds
+[Worker0] Imported GUID: 6d56244f8c39a851975d3c0bd432c66f - Path: Packages/com.unity.modules.terrain/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '57ba651da0912c82010107b0d7f82151') in 0.0622609 seconds
+[Worker0] Imported GUID: 4f0f9b9f3ed97ad2b9ba8f1a8e4666c2 - Path: Packages/com.unity.modules.uielements/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'd3b96e50421dbc80b8a4dab0698aa062') in 0.0612261 seconds
+[Worker0] Imported GUID: 833328f3bcf144cc94f92e286e86b427 - Path: Packages/com.unity.multiplayer.center/Common/IOnboardingSectionAnalyticsProvider.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '4e1eaab513951c83c9f83118311f1260') in 0.0262537 seconds
+[Worker0] Imported GUID: 222fc39b0c85d800342910da2cd64781 - Path: Packages/com.unity.modules.assetbundle/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '6a44d1431314e0047c9e057a4f780ca6') in 0.0223606 seconds
+[Worker0] Imported GUID: e1ef8466c8fd01a549f10baa4d51fa17 - Path: Packages/com.unity.modules.assetbundle/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '8dae5b1621fc6cf076b34fb14dd845f3') in 0.089627 seconds
+[Worker0] Imported GUID: e9df95f53f1c1d0c9199e235d6c42b50 - Path: Packages/com.unity.modules.audio/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '2c289849019ff95f415a3b93005fd4c4') in 0.0658888 seconds
+[Worker0] Imported GUID: 2c814623cb42764d304be0c5ddd03ceb - Path: Packages/com.unity.modules.xr/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '10ebea439cd9565da91c9560a126dc13') in 0.1133224 seconds
+[Worker0] Imported GUID: c359bcaf4a0bc4040aac650bf14ec619 - Path: Packages/com.unity.multiplayer.center/README.md - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '38891030f9faca3cd6139ae4626ea2b1') in 0.0885842 seconds
+[Worker0] Imported GUID: 89b6d933e4994d0980f6b48dc2b8779c - Path: Packages/com.unity.multiplayer.center/Common/AnswerData.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'ffee30a6de1f43a152ddf406c23a06c6') in 0.029607 seconds
+[Worker0] Imported GUID: 553737203d61a8109f9544a97201e1aa - Path: Packages/com.unity.modules.unitywebrequestaudio/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '062a2d041ac53373a0b3f752b4d94087') in 0.024839 seconds
+[Worker0] Imported GUID: 0a9ab22e4e004c7db707338bccb538b9 - Path: Packages/com.unity.multiplayer.center/Common/Preset.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '6bfbe425f5e32913f58f4cf701155938') in 0.0286453 seconds
+[Worker0] Imported GUID: 50d5ff9fe4ab4477b7ea648da183e9d1 - Path: Packages/com.unity.multiplayer.center/Common/StyleConstants.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '5861fb7e3c5681f7b13dcb008d71b155') in 0.0188254 seconds
+[Worker0] Imported GUID: c7a8b0317f4e68556d7509828e9e211e - Path: Packages/com.unity.modules.xr/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '1b93c9d5e58b8a0edd66025b495a7b7f') in 0.0317584 seconds
+[Worker0] Imported GUID: 185e678d90804a8a85ab38276eca86fb - Path: Packages/com.unity.multiplayer.center/Editor/Analytics/MultiplayerCenterAnalytics.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'dcc91113f99eaa6411b81bcc0b0d3b63') in 0.0239354 seconds
+[Worker0] Imported GUID: 70554f6c9e4114e1084bb38f9ea400ce - Path: Packages/com.unity.multiplayer.center/LICENSE.md - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '309d30ff7a938b6058da37b324f5efb1') in 0.0563014 seconds
+[Worker0] Imported GUID: 80beef77cb19e713c7c2d481b65ed485 - Path: Packages/com.unity.modules.screencapture/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '131617ff8dbb9bbd1415a30a47ba6885') in 0.051502 seconds
+[Worker0] Imported GUID: df0857f6a11054383be91b1f8e1b5800 - Path: Packages/com.unity.multiplayer.center/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '8f03d4cf8f93aaa6046d3f3b9a0ffecd') in 0.055787 seconds
+[Worker0] Imported GUID: be17709716f1648caa5de6d0c38103ed - Path: Packages/com.unity.multiplayer.center/Editor/Unity.Multiplayer.Center.Editor.asmdef - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '438fe1dd93b3b9a6f9af2dd513212ea2') in 0.0544174 seconds
+[Worker0] Imported GUID: ae87256f29d9c8b50490f4caf75b2c41 - Path: Packages/com.unity.modules.unitywebrequestwww/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '7d3c19821021e78a23b42bea15ab29f5') in 0.0095185 seconds
+[Worker0] Imported GUID: 676a3852811f4199813ce7f6dbac6880 - Path: Packages/com.unity.multiplayer.center/Editor/Features/PackageManagement.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '93dbb5239c2a6df37da91dbb952e6888') in 0.0116228 seconds
+[Worker0] Imported GUID: 052c764978664486a9c04518899ddf57 - Path: Packages/com.unity.multiplayer.center/Editor/MultiplayerCenterWindow/RecommendationTabView.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'fc28a962107ad8966a198c00090c3b97') in 0.0110863 seconds
+[Worker0] Imported GUID: a31a332ce3485f00f7df8d987302a29c - Path: Packages/com.unity.modules.unitywebrequesttexture/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '111703a714c0f9c0b84028f1f0487a9a') in 0.0208107 seconds
+[Worker0] Imported GUID: d1084186a4004823abee9b87c8ddf198 - Path: Packages/com.unity.multiplayer.center/Editor/MultiplayerCenterWindow/RecommendationViewBottomBar.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '1df624621e8237991f36c84267df669d') in 0.0138503 seconds
+[Worker0] Imported GUID: d85e5eeaf8f135aeaaebdc8aa3cff6c3 - Path: Packages/com.unity.modules.umbra/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '8c830fd35214c51092091fc31c85ecb6') in 0.0665177 seconds
+[Worker0] Imported GUID: 84abd2ab34a74600a33a3bb9d72859fe - Path: Packages/com.unity.multiplayer.center/Common/Unity.Multiplayer.Center.Common.asmdef - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'f5916759376eb8c71658bf13815412da') in 0.0579662 seconds
+[Worker0] Imported GUID: 4b518b37798c97b0f860962cbf615533 - Path: Packages/com.unity.modules.unitywebrequestaudio/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'ea5f04f9d9ebc5920f007cfbfca1ec3b') in 0.0638725 seconds
+[Worker0] Imported GUID: ec737041edec4a5b93f7953a6ffe9f06 - Path: Packages/com.unity.multiplayer.center/Common/SelectedSolutionsData.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '4043be42af87dae6ac3a1049dc589115') in 0.014356 seconds
+[Worker0] Imported GUID: b5930dbc378b45d406aeb881f06b6dfa - Path: Packages/com.unity.modules.physicscore2d/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '980855a224188d17807c20ccd769c1dd') in 0.0731129 seconds
+[Worker0] Imported GUID: a1c42005fe7c5d78585a77ce396a5eea - Path: Packages/com.unity.modules.tilemap/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '4c9ced401593c7b4886ee02ea213cb2b') in 0.0137889 seconds
+[Worker0] Imported GUID: e9faa4a7023c43c5805642250c703f48 - Path: Packages/com.unity.multiplayer.center/Editor/Analytics/OnboardingSectionAnalyticsProvider.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '7f006eba172b851ba9caf3a79db5617f') in 0.0138465 seconds
+[Worker0] Imported GUID: fcbb62ff857b4cf49e74f5f9aca6e8d6 - Path: Packages/com.unity.multiplayer.center/Editor/OnBoarding/SectionsFinder.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'a8d0ca53b36d9162d262feb4986062c1') in 0.0146175 seconds
+[Worker0] Imported GUID: cbb1a39d56ce4d9ac1a46ac505893fa7 - Path: Packages/com.unity.modules.terrainphysics/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '74350fb2a1953e716b58eef6d0a12bb6') in 0.0136262 seconds
+[Worker0] Imported GUID: cd561f5f687aed43bf280c27a84f79e3 - Path: Packages/com.unity.modules.screencapture/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '102e61e5109222487a84ea9bb9395878') in 0.0264849 seconds
+[Worker0] Imported GUID: 1b6246f2248883964991eac9e9b4817c - Path: Packages/com.unity.modules.umbra/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '16ed15567ab03244058119189b8313ed') in 0.0283604 seconds
+[Worker0] Imported GUID: c8f6fa942856442b8bd72594d3ce7363 - Path: Packages/com.unity.multiplayer.center/Third Party Notices.md - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '73bbefc0d4ddacb7f9cbc1482bbb8a44') in 0.0642841 seconds
+[Worker0] Imported GUID: 40bf3cec17fa0b49fe04443c8332d638 - Path: Packages/com.unity.modules.jsonserialize/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '1429313c61eb645e8a07b49eafa1b83d') in 0.0669946 seconds
+[Worker0] Imported GUID: 042dc296246916648e55a43d0eeb2036 - Path: Packages/com.unity.modules.audio/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '25ab1380cca299b42acc6dc7ed6d069a') in 0.0146419 seconds
+[Worker0] Imported GUID: d3cbe921f7b3d9a3257e7c61a5761796 - Path: Packages/com.unity.modules.terrainphysics/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '94e8d81cef8ef395fe2389c66192aeaa') in 0.0557645 seconds
+[Worker0] Imported GUID: 14e86f88e9a8c9c448d7e7df92f2aeec - Path: Packages/com.unity.modules.physicscore2d/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '57f075fe6e87822a2acaa6b3e89ec363') in 0.020334 seconds
+[Worker0] Imported GUID: 51566b3736df4282bbe76645014b0cc5 - Path: Packages/com.unity.multiplayer.center/Editor/AssemblyInfo.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '3a6284c709e8849c5887ead9505d410c') in 0.0112997 seconds
+[Worker0] Imported GUID: 4cee1dc929764056ac40ece91efef712 - Path: Packages/com.unity.multiplayer.center/Editor/Analytics/AnalyticsData.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'd1a373e6156be37577200d70b38c32b2') in 0.0140449 seconds
+[Worker0] Imported GUID: d0e3ad91972c66f5238f5b9b7d5ae58a - Path: Packages/com.unity.modules.unitywebrequesttexture/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'd947f55e2e3d6c6290fb3178d35ffe0b') in 0.0569695 seconds
+[Worker0] Imported GUID: 3bbd27b3dd7be4a74aeab8da6b0af5cc - Path: Packages/com.unity.multiplayer.center/CHANGELOG.md - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '1e8009bcbcaae30a32154eaa861ba64d') in 0.0486484 seconds
+[Worker0] Imported GUID: 42fe78c8fe682715a2cb531422e6ccb3 - Path: Packages/com.unity.modules.imgui/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '1c5aeaa4dbfa9f4f72040992d7b7929a') in 0.0487086 seconds
+[Worker0] Imported GUID: dd20f32039084a12a8e48dffd4d58f48 - Path: Packages/com.unity.multiplayer.center/Editor/Analytics/DebugAnalytics.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '344c145d624cf4fecb268c3125c769ae') in 0.008372 seconds
+[Worker0] Imported GUID: e6a135e3ea9cb46795d1b0e05ac3e1e5 - Path: Packages/com.unity.modules.jsonserialize/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'ab50c85b63ce34e572ce13c8910a201d') in 0.0108902 seconds
+[Worker0] Imported GUID: 71136fc5cf34f2cc10be0e33c0b08019 - Path: Packages/com.unity.modules.unityanalytics/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '34ffe5d0f6f657185538df36db07fe62') in 0.0117217 seconds
+[Worker0] Imported GUID: 8bce0b24c28e45d884acfcf49a3b8945 - Path: Packages/com.unity.multiplayer.center/Editor/Analytics/MultiplayerCenterAnalyticsFactory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'a3a194ae4c3333b4af5515039c34111f') in 0.0081483 seconds
+[Worker0] Imported GUID: fa27413e9edb06a6058d6c894eca0338 - Path: Packages/com.unity.modules.unitywebrequestwww/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '942689848ef05d8d2d0598abe9b7768e') in 0.046446 seconds
+[Worker0] Imported GUID: d2c2caab1f2642afa6c07dec054fd34f - Path: Packages/com.unity.multiplayer.center/Editor/OnBoarding/GettingStartedTabView.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '49db34eef86777fbeb1cb42c6066a4ee') in 0.0077055 seconds
+[Worker0] Imported GUID: 322b0121d39f45208a3d933e6926a9d8 - Path: Packages/com.unity.multiplayer.center/Editor/OnBoarding/QuickstartPackageHandling.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '5e11ffbbf98079bbd8371fbb80e14994') in 0.0084319 seconds
+[Worker0] Imported GUID: 26a4f29db434fd79025c91f6126382cc - Path: Packages/com.unity.modules.unityanalytics/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'a13e62eeb089faf20c7afc7b3e0be259') in 0.0516266 seconds
+[Worker0] Imported GUID: 7e006510f5f4425ca971c7de0bfbb77a - Path: Packages/com.unity.multiplayer.center/Editor/MultiplayerCenterWindow/MultiplayerCenterWindow.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '108b5e5d3eb97e9e8f4c3af40b9ef6dc') in 0.0047939 seconds
+[Worker0] Imported GUID: fdefed6b790f4373b0feb7d25854d8ac - Path: Packages/com.unity.multiplayer.center/Editor/MultiplayerCenterWindow/TabGroup.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: '2e5059c00b4eb832b405ca84b6bf7488') in 0.0062402 seconds
+MonoPathRemapper: Attempts to remap: 1795; Successful remaps: 568
+[Worker0] Imported GUID: 92a378669877c05c6071d0fed687bb95 - Path: Packages/com.unity.modules.tilemap/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'cb81cd2507d07380d67977e756d6703e') in 0.0355505 seconds
+Serialized file version minimum: 23, current 23
+[LAYOUT] About to save layout C:\Users\Maxim.Karpov\projects\real-world\newest-real\UserSettings\Layouts\default-6000.dwlt
+[LAYOUT] About to save layout C:/Users/Maxim.Karpov/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Maxim.Karpov-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Maxim.Karpov channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1783963810928,"processId":15776,"allocatedMemory":46370223,"memoryLabels":[{"Default":179798},{"Permanent":15516},{"NewDelete":67333},{"Thread":4205176},{"Manager":33512},{"VertexData":8},{"Geometry":816},{"Texture":24},{"Shader":848890},{"Material":24},{"GfxDevice":61400},{"Animation":952},{"Audio":1256},{"FreeType":8},{"FontEngine":736},{"Physics":2146},{"Physics2D":16},{"Serialization":158984},{"Input":42840},{"JobScheduler":256},{"TextLib":23254},{"Mono":48},{"ScriptingNativeRuntime":674964},{"BaseObject":1669309},{"Resource":1208},{"Renderer":3080},{"Transform":4685},{"File":1032},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":9881},{"StaticString":3808},{"Utility":2674005},{"Curl":48},{"PoolAlloc":2168},{"AI":80},{"TypeTree":17165},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8296},{"CloudService":7096},{"WebRequest":4571},{"VR":47114},{"SceneManager":608},{"Video":208},{"LazyScriptCache":32},{"NativeArray":33039984},{"Camera":449},{"Secure":265},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":728},{"Hierarchy":1176},{"UIElements":1102240},{"CoreStats":13688},{"Identifiers":6768},{"Gui":267648},{"EditorUtility":247219},{"VersionControl":8},{"Undo":931},{"AssetDatabase":494867},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":35345},{"Upm":1988},{"UpmDiagnostics":8},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":274},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3492},{"Windowing":456},{"Licensing":776},{"AssetReference":32},{"IPCStream":32}]}

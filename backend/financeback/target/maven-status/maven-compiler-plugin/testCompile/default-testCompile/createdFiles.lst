@@ -1,0 +1,4 @@
+com\realworld\financeback\InternalTransferControllerIntegrationTest.class
+com\realworld\financeback\InternalCashControllerIntegrationTest.class
+com\realworld\financeback\LedgerTransactionServiceIntegrationTest.class
+com\realworld\financeback\InternalBenefitsControllerIntegrationTest.class

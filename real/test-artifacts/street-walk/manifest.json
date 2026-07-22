@@ -1,0 +1,1990 @@
+{
+  "status": "done",
+  "trace": {
+    "status": "done",
+    "door": {
+      "name": "Door Collision Blocker 56",
+      "address": "56",
+      "x": -8.949999809265137,
+      "y": 1.6470000743865967,
+      "z": -14.32800006866455
+    },
+    "crossedKitchenWall": false,
+    "wallWalk": [
+      {
+        "key": "KeyW",
+        "start": {
+          "worldMode": "semidetachedInterior",
+          "interiorLoading": false,
+          "hasInteriorRoot": true,
+          "activeInteriorMeshes": 280,
+          "visibleInteriorMeshes": 280,
+          "totalMeshes": 4133,
+          "activeMeshes": 30,
+          "camera": {
+            "x": -5.494999999999999,
+            "y": 1.1199999323309127,
+            "z": -5.497174662898113,
+            "planX": -4.55,
+            "planZ": -3.2336321546459486,
+            "rotationY": -1.5551583888342873
+          },
+          "clearColor": {
+            "r": 0.34,
+            "g": 0.36,
+            "b": 0.38
+          },
+          "interiorBounds": {
+            "min": {
+              "x": -12.040000200271606,
+              "y": -0.9487535413299484,
+              "z": -10.752500038594007
+            },
+            "max": {
+              "x": 5.640000104904175,
+              "y": 5.150000095367432,
+              "z": 17.46749923750758
+            }
+          },
+          "interiorFloorLevel": "ground",
+          "lastInteriorWallGuardEvent": {
+            "kind": "resolved-wall",
+            "floor": "ground",
+            "wallName": "outside walkable interior",
+            "previous": {
+              "x": -4.125,
+              "y": 1.119,
+              "z": 2.679
+            },
+            "attempted": {
+              "x": -4.125,
+              "y": 1.119,
+              "z": 2.672
+            },
+            "resolved": {
+              "x": -4.125,
+              "y": 1.119,
+              "z": 2.679
+            },
+            "previousPlan": {
+              "x": -3.744,
+              "z": 1.576
+            },
+            "attemptedPlan": {
+              "x": -3.744,
+              "z": 1.571
+            },
+            "resolvedPlan": {
+              "x": -3.744,
+              "z": 1.576
+            }
+          },
+          "canvasSample": {
+            "width": 128,
+            "height": 128,
+            "channelRange": 0,
+            "uniqueBuckets": 1,
+            "clearPixelRatio": 0,
+            "min": [
+              204,
+              200,
+              190
+            ],
+            "max": [
+              204,
+              200,
+              190
+            ]
+          }
+        },
+        "samples": [
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 30,
+            "camera": {
+              "x": -5.5167909951731655,
+              "y": 1.1221478025943452,
+              "z": -5.497843582481689,
+              "planX": -4.562818232454804,
+              "planZ": -3.234025636753935,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -4.125,
+                "y": 1.119,
+                "z": 2.679
+              },
+              "attempted": {
+                "x": -4.125,
+                "y": 1.119,
+                "z": 2.672
+              },
+              "resolved": {
+                "x": -4.125,
+                "y": 1.119,
+                "z": 2.679
+              },
+              "previousPlan": {
+                "x": -3.744,
+                "z": 1.576
+              },
+              "attemptedPlan": {
+                "x": -3.744,
+                "z": 1.571
+              },
+              "resolvedPlan": {
+                "x": -3.744,
+                "z": 1.576
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          },
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 20,
+            "camera": {
+              "x": -6.015627188823402,
+              "y": 1.1191963742451478,
+              "z": -5.4970969542720995,
+              "planX": -4.856251287543177,
+              "planZ": -3.2335864436894703,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -4.125,
+                "y": 1.119,
+                "z": 2.679
+              },
+              "attempted": {
+                "x": -4.125,
+                "y": 1.119,
+                "z": 2.672
+              },
+              "resolved": {
+                "x": -4.125,
+                "y": 1.119,
+                "z": 2.679
+              },
+              "previousPlan": {
+                "x": -3.744,
+                "z": 1.576
+              },
+              "attemptedPlan": {
+                "x": -3.744,
+                "z": 1.571
+              },
+              "resolvedPlan": {
+                "x": -3.744,
+                "z": 1.576
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          },
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 17,
+            "camera": {
+              "x": -6.77699991828739,
+              "y": 1.1206300669891878,
+              "z": -5.495536706874232,
+              "planX": -5.304117598992582,
+              "planZ": -3.232668651102489,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -6.733,
+                "y": 1.121,
+                "z": -5.496
+              },
+              "attempted": {
+                "x": -6.847,
+                "y": 1.121,
+                "z": -5.495
+              },
+              "resolved": {
+                "x": -6.777,
+                "y": 1.121,
+                "z": -5.496
+              },
+              "previousPlan": {
+                "x": -5.278,
+                "z": -3.233
+              },
+              "attemptedPlan": {
+                "x": -5.345,
+                "z": -3.233
+              },
+              "resolvedPlan": {
+                "x": -5.304,
+                "z": -3.233
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          },
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 15,
+            "camera": {
+              "x": -6.77699991828739,
+              "y": 1.1212322524785951,
+              "z": -5.495536706874232,
+              "planX": -5.304117598992582,
+              "planZ": -3.232668651102489,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -6.777,
+                "y": 1.121,
+                "z": -5.496
+              },
+              "attempted": {
+                "x": -6.9,
+                "y": 1.121,
+                "z": -5.495
+              },
+              "resolved": {
+                "x": -6.777,
+                "y": 1.121,
+                "z": -5.496
+              },
+              "previousPlan": {
+                "x": -5.304,
+                "z": -3.233
+              },
+              "attemptedPlan": {
+                "x": -5.376,
+                "z": -3.233
+              },
+              "resolvedPlan": {
+                "x": -5.304,
+                "z": -3.233
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          },
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 15,
+            "camera": {
+              "x": -6.77699991828739,
+              "y": 1.1181527749176614,
+              "z": -5.495536706874232,
+              "planX": -5.304117598992582,
+              "planZ": -3.232668651102489,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -6.777,
+                "y": 1.118,
+                "z": -5.496
+              },
+              "attempted": {
+                "x": -6.902,
+                "y": 1.118,
+                "z": -5.495
+              },
+              "resolved": {
+                "x": -6.777,
+                "y": 1.118,
+                "z": -5.496
+              },
+              "previousPlan": {
+                "x": -5.304,
+                "z": -3.233
+              },
+              "attemptedPlan": {
+                "x": -5.378,
+                "z": -3.233
+              },
+              "resolvedPlan": {
+                "x": -5.304,
+                "z": -3.233
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          },
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 15,
+            "camera": {
+              "x": -6.77699991828739,
+              "y": 1.12065021754443,
+              "z": -5.495536706874232,
+              "planX": -5.304117598992582,
+              "planZ": -3.232668651102489,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -6.777,
+                "y": 1.121,
+                "z": -5.496
+              },
+              "attempted": {
+                "x": -6.903,
+                "y": 1.121,
+                "z": -5.495
+              },
+              "resolved": {
+                "x": -6.777,
+                "y": 1.121,
+                "z": -5.496
+              },
+              "previousPlan": {
+                "x": -5.304,
+                "z": -3.233
+              },
+              "attemptedPlan": {
+                "x": -5.378,
+                "z": -3.233
+              },
+              "resolvedPlan": {
+                "x": -5.304,
+                "z": -3.233
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          },
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 15,
+            "camera": {
+              "x": -6.77699991828739,
+              "y": 1.121073171934085,
+              "z": -5.495536706874232,
+              "planX": -5.304117598992582,
+              "planZ": -3.232668651102489,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -6.777,
+                "y": 1.12,
+                "z": -5.496
+              },
+              "attempted": {
+                "x": -6.904,
+                "y": 1.121,
+                "z": -5.495
+              },
+              "resolved": {
+                "x": -6.777,
+                "y": 1.121,
+                "z": -5.496
+              },
+              "previousPlan": {
+                "x": -5.304,
+                "z": -3.233
+              },
+              "attemptedPlan": {
+                "x": -5.379,
+                "z": -3.233
+              },
+              "resolvedPlan": {
+                "x": -5.304,
+                "z": -3.233
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          },
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 15,
+            "camera": {
+              "x": -6.77699991828739,
+              "y": 1.1180425565919891,
+              "z": -5.495536706874232,
+              "planX": -5.304117598992582,
+              "planZ": -3.232668651102489,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -6.777,
+                "y": 1.118,
+                "z": -5.496
+              },
+              "attempted": {
+                "x": -6.903,
+                "y": 1.118,
+                "z": -5.495
+              },
+              "resolved": {
+                "x": -6.777,
+                "y": 1.118,
+                "z": -5.496
+              },
+              "previousPlan": {
+                "x": -5.304,
+                "z": -3.233
+              },
+              "attemptedPlan": {
+                "x": -5.378,
+                "z": -3.233
+              },
+              "resolvedPlan": {
+                "x": -5.304,
+                "z": -3.233
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          },
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 15,
+            "camera": {
+              "x": -6.77699991828739,
+              "y": 1.1208272304465507,
+              "z": -5.495536706874232,
+              "planX": -5.304117598992582,
+              "planZ": -3.232668651102489,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -6.777,
+                "y": 1.121,
+                "z": -5.496
+              },
+              "attempted": {
+                "x": -6.903,
+                "y": 1.121,
+                "z": -5.495
+              },
+              "resolved": {
+                "x": -6.777,
+                "y": 1.121,
+                "z": -5.496
+              },
+              "previousPlan": {
+                "x": -5.304,
+                "z": -3.233
+              },
+              "attemptedPlan": {
+                "x": -5.379,
+                "z": -3.233
+              },
+              "resolvedPlan": {
+                "x": -5.304,
+                "z": -3.233
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          },
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 15,
+            "camera": {
+              "x": -6.77699991828739,
+              "y": 1.1208739161528107,
+              "z": -5.495536706874232,
+              "planX": -5.304117598992582,
+              "planZ": -3.232668651102489,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -6.777,
+                "y": 1.12,
+                "z": -5.496
+              },
+              "attempted": {
+                "x": -6.904,
+                "y": 1.121,
+                "z": -5.495
+              },
+              "resolved": {
+                "x": -6.777,
+                "y": 1.121,
+                "z": -5.496
+              },
+              "previousPlan": {
+                "x": -5.304,
+                "z": -3.233
+              },
+              "attemptedPlan": {
+                "x": -5.379,
+                "z": -3.233
+              },
+              "resolvedPlan": {
+                "x": -5.304,
+                "z": -3.233
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          },
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 15,
+            "camera": {
+              "x": -6.77699991828739,
+              "y": 1.1179509758494293,
+              "z": -5.495536706874232,
+              "planX": -5.304117598992582,
+              "planZ": -3.232668651102489,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -6.777,
+                "y": 1.119,
+                "z": -5.496
+              },
+              "attempted": {
+                "x": -6.903,
+                "y": 1.118,
+                "z": -5.495
+              },
+              "resolved": {
+                "x": -6.777,
+                "y": 1.118,
+                "z": -5.496
+              },
+              "previousPlan": {
+                "x": -5.304,
+                "z": -3.233
+              },
+              "attemptedPlan": {
+                "x": -5.378,
+                "z": -3.233
+              },
+              "resolvedPlan": {
+                "x": -5.304,
+                "z": -3.233
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          },
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 15,
+            "camera": {
+              "x": -6.77699991828739,
+              "y": 1.1210005013196251,
+              "z": -5.495536706874232,
+              "planX": -5.304117598992582,
+              "planZ": -3.232668651102489,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -6.777,
+                "y": 1.121,
+                "z": -5.496
+              },
+              "attempted": {
+                "x": -6.903,
+                "y": 1.121,
+                "z": -5.495
+              },
+              "resolved": {
+                "x": -6.777,
+                "y": 1.121,
+                "z": -5.496
+              },
+              "previousPlan": {
+                "x": -5.304,
+                "z": -3.233
+              },
+              "attemptedPlan": {
+                "x": -5.378,
+                "z": -3.233
+              },
+              "resolvedPlan": {
+                "x": -5.304,
+                "z": -3.233
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          },
+          {
+            "worldMode": "semidetachedInterior",
+            "interiorLoading": false,
+            "hasInteriorRoot": true,
+            "activeInteriorMeshes": 280,
+            "visibleInteriorMeshes": 280,
+            "totalMeshes": 4133,
+            "activeMeshes": 15,
+            "camera": {
+              "x": -6.77699991828739,
+              "y": 1.1198837678223605,
+              "z": -5.495536706874232,
+              "planX": -5.304117598992582,
+              "planZ": -3.232668651102489,
+              "rotationY": -1.5551583888342873
+            },
+            "clearColor": {
+              "r": 0.34,
+              "g": 0.36,
+              "b": 0.38
+            },
+            "interiorBounds": {
+              "min": {
+                "x": -12.040000200271606,
+                "y": -0.9487535413299484,
+                "z": -10.752500038594007
+              },
+              "max": {
+                "x": 5.640000104904175,
+                "y": 5.150000095367432,
+                "z": 17.46749923750758
+              }
+            },
+            "interiorFloorLevel": "ground",
+            "lastInteriorWallGuardEvent": {
+              "kind": "resolved-wall",
+              "floor": "ground",
+              "wallName": "outside walkable interior",
+              "previous": {
+                "x": -6.777,
+                "y": 1.119,
+                "z": -5.496
+              },
+              "attempted": {
+                "x": -6.903,
+                "y": 1.12,
+                "z": -5.495
+              },
+              "resolved": {
+                "x": -6.777,
+                "y": 1.12,
+                "z": -5.496
+              },
+              "previousPlan": {
+                "x": -5.304,
+                "z": -3.233
+              },
+              "attemptedPlan": {
+                "x": -5.378,
+                "z": -3.233
+              },
+              "resolvedPlan": {
+                "x": -5.304,
+                "z": -3.233
+              }
+            },
+            "canvasSample": {
+              "width": 128,
+              "height": 128,
+              "channelRange": 0,
+              "uniqueBuckets": 1,
+              "clearPixelRatio": 0,
+              "min": [
+                204,
+                200,
+                190
+              ],
+              "max": [
+                204,
+                200,
+                190
+              ]
+            }
+          }
+        ],
+        "end": {
+          "worldMode": "semidetachedInterior",
+          "interiorLoading": false,
+          "hasInteriorRoot": true,
+          "activeInteriorMeshes": 280,
+          "visibleInteriorMeshes": 280,
+          "totalMeshes": 4133,
+          "activeMeshes": 15,
+          "camera": {
+            "x": -6.77699991828739,
+            "y": 1.1184083942634238,
+            "z": -5.495536706874232,
+            "planX": -5.304117598992582,
+            "planZ": -3.232668651102489,
+            "rotationY": -1.5551583888342873
+          },
+          "clearColor": {
+            "r": 0.34,
+            "g": 0.36,
+            "b": 0.38
+          },
+          "interiorBounds": {
+            "min": {
+              "x": -12.040000200271606,
+              "y": -0.9487535413299484,
+              "z": -10.752500038594007
+            },
+            "max": {
+              "x": 5.640000104904175,
+              "y": 5.150000095367432,
+              "z": 17.46749923750758
+            }
+          },
+          "interiorFloorLevel": "ground",
+          "lastInteriorWallGuardEvent": {
+            "kind": "resolved-wall",
+            "floor": "ground",
+            "wallName": "outside walkable interior",
+            "previous": {
+              "x": -6.777,
+              "y": 1.119,
+              "z": -5.496
+            },
+            "attempted": {
+              "x": -6.879,
+              "y": 1.118,
+              "z": -5.496
+            },
+            "resolved": {
+              "x": -6.777,
+              "y": 1.118,
+              "z": -5.496
+            },
+            "previousPlan": {
+              "x": -5.304,
+              "z": -3.233
+            },
+            "attemptedPlan": {
+              "x": -5.364,
+              "z": -3.233
+            },
+            "resolvedPlan": {
+              "x": -5.304,
+              "z": -3.233
+            }
+          },
+          "canvasSample": {
+            "width": 128,
+            "height": 128,
+            "channelRange": 0,
+            "uniqueBuckets": 1,
+            "clearPixelRatio": 0,
+            "min": [
+              204,
+              200,
+              190
+            ],
+            "max": [
+              204,
+              200,
+              190
+            ]
+          }
+        }
+      }
+    ],
+    "failures": [],
+    "finalState": {
+      "worldMode": "semidetachedInterior",
+      "interiorLoading": false,
+      "hasInteriorRoot": true,
+      "activeInteriorMeshes": 280,
+      "visibleInteriorMeshes": 280,
+      "totalMeshes": 4133,
+      "activeMeshes": 15,
+      "camera": {
+        "x": -6.77699991828739,
+        "y": 1.1176627481791315,
+        "z": -5.495536706874232,
+        "planX": -5.304117598992582,
+        "planZ": -3.232668651102489,
+        "rotationY": -1.5551583888342873
+      },
+      "clearColor": {
+        "r": 0.34,
+        "g": 0.36,
+        "b": 0.38
+      },
+      "interiorBounds": {
+        "min": {
+          "x": -12.040000200271606,
+          "y": -0.9487535413299484,
+          "z": -10.752500038594007
+        },
+        "max": {
+          "x": 5.640000104904175,
+          "y": 5.150000095367432,
+          "z": 17.46749923750758
+        }
+      },
+      "interiorFloorLevel": "ground",
+      "lastInteriorWallGuardEvent": {
+        "kind": "resolved-wall",
+        "floor": "ground",
+        "wallName": "outside walkable interior",
+        "previous": {
+          "x": -6.777,
+          "y": 1.118,
+          "z": -5.496
+        },
+        "attempted": {
+          "x": -6.869,
+          "y": 1.118,
+          "z": -5.496
+        },
+        "resolved": {
+          "x": -6.777,
+          "y": 1.118,
+          "z": -5.496
+        },
+        "previousPlan": {
+          "x": -5.304,
+          "z": -3.233
+        },
+        "attemptedPlan": {
+          "x": -5.358,
+          "z": -3.233
+        },
+        "resolvedPlan": {
+          "x": -5.304,
+          "z": -3.233
+        }
+      },
+      "canvasSample": {
+        "width": 128,
+        "height": 128,
+        "channelRange": 0,
+        "uniqueBuckets": 1,
+        "clearPixelRatio": 0,
+        "min": [
+          204,
+          200,
+          190
+        ],
+        "max": [
+          204,
+          200,
+          190
+        ]
+      }
+    },
+    "stages": [
+      {
+        "label": "street",
+        "file": "01-street.png",
+        "state": {
+          "worldMode": "street",
+          "interiorLoading": false,
+          "hasInteriorRoot": false,
+          "activeInteriorMeshes": 0,
+          "visibleInteriorMeshes": 0,
+          "totalMeshes": 3852,
+          "activeMeshes": 167,
+          "camera": {
+            "x": -8.949999809265137,
+            "y": 1.35,
+            "z": -11.228000068664551,
+            "planX": -6.582352828979492,
+            "planZ": -6.604705922743854,
+            "rotationY": 3.141592653589793
+          },
+          "clearColor": {
+            "r": 0.58,
+            "g": 0.68,
+            "b": 0.78
+          },
+          "interiorBounds": null,
+          "interiorFloorLevel": "ground",
+          "lastInteriorWallGuardEvent": null,
+          "canvasSample": {
+            "width": 128,
+            "height": 128,
+            "channelRange": 152,
+            "uniqueBuckets": 62,
+            "clearPixelRatio": 0,
+            "min": [
+              52,
+              11,
+              10
+            ],
+            "max": [
+              190,
+              163,
+              129
+            ]
+          }
+        }
+      },
+      {
+        "label": "lobby",
+        "file": "02-lobby.png",
+        "state": {
+          "worldMode": "semidetachedInterior",
+          "interiorLoading": false,
+          "hasInteriorRoot": true,
+          "activeInteriorMeshes": 280,
+          "visibleInteriorMeshes": 280,
+          "totalMeshes": 4133,
+          "activeMeshes": 199,
+          "camera": {
+            "x": -5.494999999999999,
+            "y": 1.119995180710533,
+            "z": -5.478313495396102,
+            "planX": -4.55,
+            "planZ": -3.2225373502330013,
+            "rotationY": 0.15499674192394086
+          },
+          "clearColor": {
+            "r": 0.34,
+            "g": 0.36,
+            "b": 0.38
+          },
+          "interiorBounds": {
+            "min": {
+              "x": -12.040000200271606,
+              "y": -0.9487535413299484,
+              "z": -10.752500038594007
+            },
+            "max": {
+              "x": 5.640000104904175,
+              "y": 5.150000095367432,
+              "z": 17.46749923750758
+            }
+          },
+          "interiorFloorLevel": "ground",
+          "lastInteriorWallGuardEvent": {
+            "kind": "resolved-wall",
+            "floor": "ground",
+            "wallName": "outside walkable interior",
+            "previous": {
+              "x": -4.125,
+              "y": 1.119,
+              "z": 2.679
+            },
+            "attempted": {
+              "x": -4.125,
+              "y": 1.119,
+              "z": 2.672
+            },
+            "resolved": {
+              "x": -4.125,
+              "y": 1.119,
+              "z": 2.679
+            },
+            "previousPlan": {
+              "x": -3.744,
+              "z": 1.576
+            },
+            "attemptedPlan": {
+              "x": -3.744,
+              "z": 1.571
+            },
+            "resolvedPlan": {
+              "x": -3.744,
+              "z": 1.576
+            }
+          },
+          "canvasSample": {
+            "width": 128,
+            "height": 128,
+            "channelRange": 149,
+            "uniqueBuckets": 11,
+            "clearPixelRatio": 0,
+            "min": [
+              131,
+              33,
+              29
+            ],
+            "max": [
+              186,
+              182,
+              169
+            ]
+          }
+        }
+      },
+      {
+        "label": "lobby-facing-kitchen-wall",
+        "file": "03-lobby-facing-kitchen-wall.png",
+        "state": {
+          "worldMode": "semidetachedInterior",
+          "interiorLoading": false,
+          "hasInteriorRoot": true,
+          "activeInteriorMeshes": 280,
+          "visibleInteriorMeshes": 280,
+          "totalMeshes": 4133,
+          "activeMeshes": 30,
+          "camera": {
+            "x": -5.494999999999999,
+            "y": 1.1199999335255624,
+            "z": -5.496052758882244,
+            "planX": -4.55,
+            "planZ": -3.2329722111072026,
+            "rotationY": -1.5551583888342873
+          },
+          "clearColor": {
+            "r": 0.34,
+            "g": 0.36,
+            "b": 0.38
+          },
+          "interiorBounds": {
+            "min": {
+              "x": -12.040000200271606,
+              "y": -0.9487535413299484,
+              "z": -10.752500038594007
+            },
+            "max": {
+              "x": 5.640000104904175,
+              "y": 5.150000095367432,
+              "z": 17.46749923750758
+            }
+          },
+          "interiorFloorLevel": "ground",
+          "lastInteriorWallGuardEvent": {
+            "kind": "resolved-wall",
+            "floor": "ground",
+            "wallName": "outside walkable interior",
+            "previous": {
+              "x": -4.125,
+              "y": 1.119,
+              "z": 2.679
+            },
+            "attempted": {
+              "x": -4.125,
+              "y": 1.119,
+              "z": 2.672
+            },
+            "resolved": {
+              "x": -4.125,
+              "y": 1.119,
+              "z": 2.679
+            },
+            "previousPlan": {
+              "x": -3.744,
+              "z": 1.576
+            },
+            "attemptedPlan": {
+              "x": -3.744,
+              "z": 1.571
+            },
+            "resolvedPlan": {
+              "x": -3.744,
+              "z": 1.576
+            }
+          },
+          "canvasSample": {
+            "width": 128,
+            "height": 128,
+            "channelRange": 0,
+            "uniqueBuckets": 1,
+            "clearPixelRatio": 0,
+            "min": [
+              204,
+              200,
+              190
+            ],
+            "max": [
+              204,
+              200,
+              190
+            ]
+          }
+        }
+      },
+      {
+        "label": "after-one-w-press",
+        "file": "04-after-one-w-press.png",
+        "state": {
+          "worldMode": "semidetachedInterior",
+          "interiorLoading": false,
+          "hasInteriorRoot": true,
+          "activeInteriorMeshes": 280,
+          "visibleInteriorMeshes": 280,
+          "totalMeshes": 4133,
+          "activeMeshes": 15,
+          "camera": {
+            "x": -6.77699991828739,
+            "y": 1.1184083942634238,
+            "z": -5.495536706874232,
+            "planX": -5.304117598992582,
+            "planZ": -3.232668651102489,
+            "rotationY": -1.5551583888342873
+          },
+          "clearColor": {
+            "r": 0.34,
+            "g": 0.36,
+            "b": 0.38
+          },
+          "interiorBounds": {
+            "min": {
+              "x": -12.040000200271606,
+              "y": -0.9487535413299484,
+              "z": -10.752500038594007
+            },
+            "max": {
+              "x": 5.640000104904175,
+              "y": 5.150000095367432,
+              "z": 17.46749923750758
+            }
+          },
+          "interiorFloorLevel": "ground",
+          "lastInteriorWallGuardEvent": {
+            "kind": "resolved-wall",
+            "floor": "ground",
+            "wallName": "outside walkable interior",
+            "previous": {
+              "x": -6.777,
+              "y": 1.119,
+              "z": -5.496
+            },
+            "attempted": {
+              "x": -6.879,
+              "y": 1.118,
+              "z": -5.496
+            },
+            "resolved": {
+              "x": -6.777,
+              "y": 1.118,
+              "z": -5.496
+            },
+            "previousPlan": {
+              "x": -5.304,
+              "z": -3.233
+            },
+            "attemptedPlan": {
+              "x": -5.364,
+              "z": -3.233
+            },
+            "resolvedPlan": {
+              "x": -5.304,
+              "z": -3.233
+            }
+          },
+          "canvasSample": {
+            "width": 128,
+            "height": 128,
+            "channelRange": 0,
+            "uniqueBuckets": 1,
+            "clearPixelRatio": 0,
+            "min": [
+              204,
+              200,
+              190
+            ],
+            "max": [
+              204,
+              200,
+              190
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "street",
+      "file": "01-street.png",
+      "state": {
+        "worldMode": "street",
+        "interiorLoading": false,
+        "hasInteriorRoot": false,
+        "activeInteriorMeshes": 0,
+        "visibleInteriorMeshes": 0,
+        "totalMeshes": 3852,
+        "activeMeshes": 167,
+        "camera": {
+          "x": -8.949999809265137,
+          "y": 1.35,
+          "z": -11.228000068664551,
+          "planX": -6.582352828979492,
+          "planZ": -6.604705922743854,
+          "rotationY": 3.141592653589793
+        },
+        "clearColor": {
+          "r": 0.58,
+          "g": 0.68,
+          "b": 0.78
+        },
+        "interiorBounds": null,
+        "interiorFloorLevel": "ground",
+        "lastInteriorWallGuardEvent": null,
+        "canvasSample": {
+          "width": 128,
+          "height": 128,
+          "channelRange": 152,
+          "uniqueBuckets": 62,
+          "clearPixelRatio": 0,
+          "min": [
+            52,
+            11,
+            10
+          ],
+          "max": [
+            190,
+            163,
+            129
+          ]
+        }
+      }
+    },
+    {
+      "label": "lobby",
+      "file": "02-lobby.png",
+      "state": {
+        "worldMode": "semidetachedInterior",
+        "interiorLoading": false,
+        "hasInteriorRoot": true,
+        "activeInteriorMeshes": 280,
+        "visibleInteriorMeshes": 280,
+        "totalMeshes": 4133,
+        "activeMeshes": 199,
+        "camera": {
+          "x": -5.494999999999999,
+          "y": 1.119995180710533,
+          "z": -5.478313495396102,
+          "planX": -4.55,
+          "planZ": -3.2225373502330013,
+          "rotationY": 0.15499674192394086
+        },
+        "clearColor": {
+          "r": 0.34,
+          "g": 0.36,
+          "b": 0.38
+        },
+        "interiorBounds": {
+          "min": {
+            "x": -12.040000200271606,
+            "y": -0.9487535413299484,
+            "z": -10.752500038594007
+          },
+          "max": {
+            "x": 5.640000104904175,
+            "y": 5.150000095367432,
+            "z": 17.46749923750758
+          }
+        },
+        "interiorFloorLevel": "ground",
+        "lastInteriorWallGuardEvent": {
+          "kind": "resolved-wall",
+          "floor": "ground",
+          "wallName": "outside walkable interior",
+          "previous": {
+            "x": -4.125,
+            "y": 1.119,
+            "z": 2.679
+          },
+          "attempted": {
+            "x": -4.125,
+            "y": 1.119,
+            "z": 2.672
+          },
+          "resolved": {
+            "x": -4.125,
+            "y": 1.119,
+            "z": 2.679
+          },
+          "previousPlan": {
+            "x": -3.744,
+            "z": 1.576
+          },
+          "attemptedPlan": {
+            "x": -3.744,
+            "z": 1.571
+          },
+          "resolvedPlan": {
+            "x": -3.744,
+            "z": 1.576
+          }
+        },
+        "canvasSample": {
+          "width": 128,
+          "height": 128,
+          "channelRange": 149,
+          "uniqueBuckets": 11,
+          "clearPixelRatio": 0,
+          "min": [
+            131,
+            33,
+            29
+          ],
+          "max": [
+            186,
+            182,
+            169
+          ]
+        }
+      }
+    },
+    {
+      "label": "lobby-facing-kitchen-wall",
+      "file": "03-lobby-facing-kitchen-wall.png",
+      "state": {
+        "worldMode": "semidetachedInterior",
+        "interiorLoading": false,
+        "hasInteriorRoot": true,
+        "activeInteriorMeshes": 280,
+        "visibleInteriorMeshes": 280,
+        "totalMeshes": 4133,
+        "activeMeshes": 30,
+        "camera": {
+          "x": -5.494999999999999,
+          "y": 1.1199999335255624,
+          "z": -5.496052758882244,
+          "planX": -4.55,
+          "planZ": -3.2329722111072026,
+          "rotationY": -1.5551583888342873
+        },
+        "clearColor": {
+          "r": 0.34,
+          "g": 0.36,
+          "b": 0.38
+        },
+        "interiorBounds": {
+          "min": {
+            "x": -12.040000200271606,
+            "y": -0.9487535413299484,
+            "z": -10.752500038594007
+          },
+          "max": {
+            "x": 5.640000104904175,
+            "y": 5.150000095367432,
+            "z": 17.46749923750758
+          }
+        },
+        "interiorFloorLevel": "ground",
+        "lastInteriorWallGuardEvent": {
+          "kind": "resolved-wall",
+          "floor": "ground",
+          "wallName": "outside walkable interior",
+          "previous": {
+            "x": -4.125,
+            "y": 1.119,
+            "z": 2.679
+          },
+          "attempted": {
+            "x": -4.125,
+            "y": 1.119,
+            "z": 2.672
+          },
+          "resolved": {
+            "x": -4.125,
+            "y": 1.119,
+            "z": 2.679
+          },
+          "previousPlan": {
+            "x": -3.744,
+            "z": 1.576
+          },
+          "attemptedPlan": {
+            "x": -3.744,
+            "z": 1.571
+          },
+          "resolvedPlan": {
+            "x": -3.744,
+            "z": 1.576
+          }
+        },
+        "canvasSample": {
+          "width": 128,
+          "height": 128,
+          "channelRange": 0,
+          "uniqueBuckets": 1,
+          "clearPixelRatio": 0,
+          "min": [
+            204,
+            200,
+            190
+          ],
+          "max": [
+            204,
+            200,
+            190
+          ]
+        }
+      }
+    },
+    {
+      "label": "after-one-w-press",
+      "file": "04-after-one-w-press.png",
+      "state": {
+        "worldMode": "semidetachedInterior",
+        "interiorLoading": false,
+        "hasInteriorRoot": true,
+        "activeInteriorMeshes": 280,
+        "visibleInteriorMeshes": 280,
+        "totalMeshes": 4133,
+        "activeMeshes": 15,
+        "camera": {
+          "x": -6.77699991828739,
+          "y": 1.1184083942634238,
+          "z": -5.495536706874232,
+          "planX": -5.304117598992582,
+          "planZ": -3.232668651102489,
+          "rotationY": -1.5551583888342873
+        },
+        "clearColor": {
+          "r": 0.34,
+          "g": 0.36,
+          "b": 0.38
+        },
+        "interiorBounds": {
+          "min": {
+            "x": -12.040000200271606,
+            "y": -0.9487535413299484,
+            "z": -10.752500038594007
+          },
+          "max": {
+            "x": 5.640000104904175,
+            "y": 5.150000095367432,
+            "z": 17.46749923750758
+          }
+        },
+        "interiorFloorLevel": "ground",
+        "lastInteriorWallGuardEvent": {
+          "kind": "resolved-wall",
+          "floor": "ground",
+          "wallName": "outside walkable interior",
+          "previous": {
+            "x": -6.777,
+            "y": 1.119,
+            "z": -5.496
+          },
+          "attempted": {
+            "x": -6.879,
+            "y": 1.118,
+            "z": -5.496
+          },
+          "resolved": {
+            "x": -6.777,
+            "y": 1.118,
+            "z": -5.496
+          },
+          "previousPlan": {
+            "x": -5.304,
+            "z": -3.233
+          },
+          "attemptedPlan": {
+            "x": -5.364,
+            "z": -3.233
+          },
+          "resolvedPlan": {
+            "x": -5.304,
+            "z": -3.233
+          }
+        },
+        "canvasSample": {
+          "width": 128,
+          "height": 128,
+          "channelRange": 0,
+          "uniqueBuckets": 1,
+          "clearPixelRatio": 0,
+          "min": [
+            204,
+            200,
+            190
+          ],
+          "max": [
+            204,
+            200,
+            190
+          ]
+        }
+      }
+    }
+  ]
+}

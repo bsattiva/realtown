@@ -1,0 +1,21 @@
+{
+  "context": {
+    "projectPath": "C:/Users/Maxim.Karpov/projects/real-world/newest-real/unity-interior-batch-verify-20260715/Packages",
+    "unityVersion": "6000.5.3f1"
+  },
+  "inputs": [
+    "C:\\Users\\Maxim.Karpov\\projects\\real-world\\newest-real\\unity-interior-batch-verify-20260715\\Packages\\manifest.json",
+    "C:\\Users\\Maxim.Karpov\\projects\\real-world\\newest-real\\unity-interior-batch-verify-20260715\\Packages\\packages-lock.json",
+    "C:\\Program Files\\Unity 6000.5.3f1\\Editor\\Data\\Resources\\PackageManager\\BuiltInPackages\\BuiltInPackagesCombined.sha1"
+  ],
+  "outputs": {
+    "com.unity.modules.physics@1.0.0": {
+      "name": "com.unity.modules.physics",
+      "displayName": "Physics",
+      "resolvedPath": "C:\\Users\\Maxim.Karpov\\projects\\real-world\\newest-real\\unity-interior-batch-verify-20260715\\Library\\PackageCache\\com.unity.modules.physics",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    }
+  }
+}

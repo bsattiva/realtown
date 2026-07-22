@@ -1,0 +1,25 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.5/staging' branch; Version is '6000.5.3f1 (c2eb47b3a2a9) revision 12774215'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Connection to channel LicenseClient-Maxim.Karpov refused
+OS: 'Windows 11  (10.0.26200) Enterprise' Language: 'en' Physical Memory: 32487 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-07-13T18:10:37Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 37376)
+Assertion failed on expression: 'SUCCEEDED(hr)'
+Assertion failed on expression: 'SUCCEEDED(hr)'
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity 6000.5.3f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+C:\Users\Maxim.Karpov\projects\real-world\newest-real\unity-interior
+-executeMethod
+BuildWebGL.Build
+-logFile
+C:\Users\Maxim.Karpov\projects\real-world\newest-real\unity-webgl-entry-door-build.log
+Successfully changed project path to: C:\Users\Maxim.Karpov\projects\real-world\newest-real\unity-interior
+C:/Users/Maxim.Karpov/projects/real-world/newest-real/unity-interior
+Exiting without the bug reporter. Application will terminate with return code 1

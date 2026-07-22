@@ -1,0 +1,23 @@
+{
+  "name": "real-browser-world",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "patch:unity": "powershell -ExecutionPolicy Bypass -File scripts/patch-unity-webgl.ps1",
+    "build": "npm run patch:unity && tsc && vite build",
+    "build:web": "npm run build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:collision": "node scripts/interior-collision-smoke.mjs",
+    "test:entry": "node scripts/interior-entry-smoke.mjs",
+    "test:walk": "node scripts/street-to-kitchen-wall-walk.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^7.54.3",
+    "@babylonjs/loaders": "^7.54.3",
+    "vite": "^5.4.11",
+    "typescript": "^5.6.3"
+  },
+  "devDependencies": {}
+}

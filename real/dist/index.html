@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real Browser World</title>
+    <style>
+      html,
+      body,
+      #renderCanvas {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #7f9fb8;
+      }
+
+      #renderCanvas {
+        display: block;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .unity-interior-host {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: #171a1d;
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-LWYR6kWy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DRFAgDf8.css">
+  </head>
+  <body>
+    <canvas id="renderCanvas"></canvas>
+    <div id="unityInteriorHost" class="unity-interior-host hidden" aria-hidden="true">
+      <iframe
+        id="unityInteriorFrame"
+        class="unity-interior-frame"
+        title="Apartment interior"
+        tabindex="0"
+        allow="fullscreen; pointer-lock"
+      ></iframe>
+      <div id="unityInteriorFallback" class="unity-interior-fallback">
+        <div class="door-transition" aria-hidden="true">
+          <div class="door-transition-light"></div>
+          <div class="door-frame">
+            <div class="door-slab">
+              <span class="door-panel door-panel-top"></span>
+              <span class="door-panel door-panel-bottom"></span>
+              <span class="door-handle"></span>
+            </div>
+          </div>
+          <div class="door-floor"></div>
+        </div>
+        <span id="unityInteriorStatus">Opening door.</span>
+        <button id="unityInteriorExit" type="button">Exit to street</button>
+      </div>
+    </div>
+  </body>
+</html>

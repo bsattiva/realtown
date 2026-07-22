@@ -1,0 +1,10 @@
+[2026-07-16T07:26:09.609Z][INFO] Command-line: 'C:\\Program Files\\Unity 6000.5.3f1\\Editor\\Data\\Resources\\PackageManager\\Server\\UnityPackageManager.exe' server -s 46408 --ipc-path Unity-Upm-46408 -l 2 --log-file C:\\Users\\Maxim.Karpov\\projects\\real-world\\newest-real\\unity-interior-batch-verify-20260715/Logs/upm.log
+[2026-07-16T07:26:09.991Z][INFO] IPC server started (IPC path=Unity-Upm-46408).
+[2026-07-16T07:26:09.992Z][INFO] Hint: To connect to this UPM instance, launch Unity with the command-line parameter -upmIpcPath Upm-46408.
+[2026-07-16T07:26:19.221Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-07-16T07:26:20.024Z][INFO] project:list-packages --> 200 (804 ms)
+[2026-07-16T07:26:50.846Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-07-16T07:26:51.019Z][INFO] project:list-packages --> 200 (166 ms)
+[2026-07-16T07:29:36.856Z][INFO] Shutting down UnityPackageManager.exe: parent process [46408] is no longer running.

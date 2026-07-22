@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+  <rect width="1100" height="760" fill="#f6f3ed"/>
+  <style>
+    .title { font: 700 28px Arial, sans-serif; fill: #1d2433; }
+    .subtitle { font: 15px Arial, sans-serif; fill: #536071; }
+    .roomName { font: 700 30px Arial, sans-serif; fill: #1c2230; }
+    .roomCoord { font: 15px Consolas, monospace; fill: #536071; }
+    .wall { fill: #111; }
+    .window { fill: #c9f3ff; stroke: #00a9e8; stroke-width: 6; }
+    .landing { fill: #f4dfc9; stroke: #111; stroke-width: 6; }
+    .stairLine { stroke: #111; stroke-width: 5; stroke-linecap: round; }
+    .outsideLabel { font: 15px Consolas, monospace; fill: #536071; }
+    .legend { font: 15px Arial, sans-serif; fill: #1d2433; }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#111"/>
+    </marker>
+  </defs>
+
+  <text x="70" y="58" class="title">Second Floor Plan</text>
+  <text x="70" y="86" class="subtitle">Readable room layout from your sketch. Coordinates are shown only as reference labels.</text>
+
+  <!-- Room fills -->
+  <rect x="160" y="150" width="360" height="190" fill="#eef5ff"/>
+  <rect x="160" y="340" width="360" height="230" fill="#f2eefb"/>
+  <rect x="520" y="150" width="210" height="118" fill="#fff7d8"/>
+  <rect x="520" y="385" width="210" height="185" fill="#e8f7f6"/>
+
+  <!-- Stairs landing fill -->
+  <rect x="610" y="255" width="120" height="130" class="landing"/>
+
+  <!-- Exterior walls -->
+  <rect class="wall" x="150" y="140" width="590" height="10"/>
+  <rect class="wall" x="150" y="570" width="590" height="10"/>
+  <rect class="wall" x="150" y="140" width="10" height="440"/>
+  <rect class="wall" x="730" y="140" width="10" height="440"/>
+
+  <!-- Interior walls -->
+  <rect class="wall" x="150" y="335" width="280" height="10"/>
+  <rect class="wall" x="520" y="250" width="10" height="330"/>
+  <rect class="wall" x="610" y="250" width="130" height="10"/>
+  <rect class="wall" x="610" y="250" width="10" height="135"/>
+  <rect class="wall" x="610" y="380" width="130" height="10"/>
+
+  <!-- Small wall nub at top of central partition as shown in the sketch -->
+  <rect class="wall" x="517" y="140" width="16" height="8"/>
+
+  <!-- Windows -->
+  <rect class="window" x="220" y="135" width="145" height="16"/>
+  <rect class="window" x="550" y="135" width="125" height="16"/>
+  <rect class="window" x="235" y="565" width="155" height="16"/>
+  <rect class="window" x="560" y="565" width="135" height="16"/>
+
+  <!-- Stair direction marker -->
+  <line class="stairLine" x1="800" y1="245" x2="690" y2="305" marker-end="url(#arrowhead)"/>
+  <text x="814" y="282" class="roomName" font-size="25">stairs landing</text>
+
+  <!-- Room labels -->
+  <text x="205" y="245" class="roomName">Bedroom 1</text>
+  <text x="205" y="448" class="roomName">Bedroom 2</text>
+  <text x="568" y="215" class="roomName" font-size="28">corridor</text>
+  <text x="565" y="492" class="roomName">Bathroom</text>
+
+  <!-- Coordinates, kept secondary -->
+  <text x="205" y="274" class="roomCoord">x 0..4, z 0..2</text>
+  <text x="205" y="477" class="roomCoord">x 0..4, z 2..4</text>
+  <text x="555" y="238" class="roomCoord">x 4..6, z 0..1.1</text>
+  <text x="552" y="521" class="roomCoord">x 4..6, z 2.05..4</text>
+  <text x="812" y="310" class="roomCoord">x 5.1..6, z 0.95..2.05</text>
+
+  <!-- Outer coordinate guide -->
+  <text x="150" y="620" class="outsideLabel">x=0</text>
+  <text x="515" y="620" class="outsideLabel">x=4</text>
+  <text x="720" y="620" class="outsideLabel">x=6</text>
+  <text x="95" y="150" class="outsideLabel">z=0</text>
+  <text x="95" y="345" class="outsideLabel">z=2</text>
+  <text x="95" y="580" class="outsideLabel">z=4</text>
+
+  <!-- Legend -->
+  <g transform="translate(70 675)">
+    <rect class="wall" x="0" y="0" width="42" height="12"/>
+    <text x="56" y="12" class="legend">wall</text>
+    <rect class="window" x="140" y="-2" width="44" height="16"/>
+    <text x="198" y="12" class="legend">window</text>
+    <rect x="300" y="-2" width="44" height="16" fill="#f4dfc9" stroke="#111" stroke-width="4"/>
+    <text x="358" y="12" class="legend">stairs landing</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+/up.sh
+/up.cmd
+
+UnitySetup-*.exe
+Library/
+Logs/
+UserSettings/
+test-artifacts/
+*.log

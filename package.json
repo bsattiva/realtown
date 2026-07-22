@@ -1,0 +1,9 @@
+{
+  "name": "newest-real",
+  "private": true,
+  "scripts": {
+    "build:web": "powershell -ExecutionPolicy Bypass -File scripts/build-web.ps1",
+    "patch:unity": "powershell -ExecutionPolicy Bypass -File scripts/patch-unity.ps1",
+    "test:deployment": "powershell -ExecutionPolicy Bypass -File scripts/test-deployment-requirements.ps1"
+  }
+}

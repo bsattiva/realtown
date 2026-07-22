@@ -1,0 +1,70 @@
+[2026-07-13T17:02:08.724Z][INFO] Command-line: 'C:\\Program Files\\Unity 6000.5.3f1\\Editor\\Data\\Resources\\PackageManager\\Server\\UnityPackageManager.exe' server -s 15776 --ipc-path Unity-Upm-15776 -l 2 --log-file C:\\Users\\Maxim.Karpov\\projects\\real-world\\newest-real/Logs/upm.log
+[2026-07-13T17:02:08.817Z][INFO] IPC server started (IPC path=Unity-Upm-15776).
+[2026-07-13T17:02:08.817Z][INFO] Hint: To connect to this UPM instance, launch Unity with the command-line parameter -upmIpcPath Upm-15776.
+[2026-07-13T17:02:41.068Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-07-13T17:02:41.271Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-07-13T17:02:41.296Z][INFO] config:project:get-registries <-- Request received
+params: {}
+[2026-07-13T17:02:42.222Z][INFO] config:project:get-registries --> 200 (927 ms)
+[2026-07-13T17:02:42.666Z][INFO] project:list-packages --> 200 (1598 ms)
+[2026-07-13T17:02:42.666Z][INFO] project:list-packages --> 200 (1395 ms)
+[2026-07-13T17:03:01.899Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-07-13T17:03:01.929Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-07-13T17:03:02.068Z][INFO] config:project:get-registries <-- Request received
+params: {}
+[2026-07-13T17:03:02.121Z][INFO] config:project:get-registries --> 200 (53 ms)
+[2026-07-13T17:03:02.123Z][INFO] project:list-packages --> 200 (224 ms)
+[2026-07-13T17:03:02.123Z][INFO] project:list-packages --> 200 (194 ms)
+[2026-07-13T17:03:16.293Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-07-13T17:03:16.483Z][INFO] project:list-packages --> 200 (189 ms)
+[2026-07-13T17:03:28.482Z][INFO] packages:get-all-packageinfo <-- Request received
+params: {}
+[2026-07-13T17:03:28.516Z][INFO] packages:get-all-packageinfo <-- Request received
+params: {}
+[2026-07-13T17:03:34.475Z][INFO] packages:get-all-packageinfo --> 200 (5959 ms)
+[2026-07-13T17:03:34.822Z][INFO] packages:get-packageinfo <-- Request received
+params: {
+  "packageId": "com.unity.addressables@2.9.1"
+}
+[2026-07-13T17:03:34.852Z][INFO] packages:get-packageinfo <-- Request received
+params: {
+  "packageId": "com.unity.ads.ios-support@1.0.1"
+}
+[2026-07-13T17:03:34.854Z][INFO] packages:get-packageinfo <-- Request received
+params: {
+  "packageId": "com.unity.learn.iet-framework@5.0.4"
+}
+[2026-07-13T17:03:34.890Z][INFO] packages:get-packageinfo <-- Request received
+params: {
+  "packageId": "com.unity.learn.iet-framework.authoring@1.5.4"
+}
+[2026-07-13T17:03:34.891Z][INFO] packages:get-packageinfo <-- Request received
+params: {
+  "packageId": "com.unity.scriptablebuildpipeline@2.6.1"
+}
+[2026-07-13T17:03:34.892Z][INFO] packages:get-packageinfo <-- Request received
+params: {
+  "packageId": "com.unity.services.friends@1.1.1"
+}
+[2026-07-13T17:03:34.900Z][INFO] packages:get-packageinfo <-- Request received
+params: {
+  "packageId": "com.unity.services.moderation@1.0.2"
+}
+[2026-07-13T17:03:34.914Z][INFO] packages:get-packageinfo <-- Request received
+params: {
+  "packageId": "com.unity.xr.management@4.5.4"
+}
+[2026-07-13T17:03:35.956Z][INFO] packages:get-packageinfo --> 200 (1056 ms)
+[2026-07-13T17:03:35.958Z][INFO] packages:get-packageinfo --> 200 (1066 ms)
+[2026-07-13T17:03:36.100Z][INFO] packages:get-packageinfo --> 200 (1248 ms)
+[2026-07-13T17:03:36.105Z][INFO] packages:get-packageinfo --> 200 (1214 ms)
+[2026-07-13T17:03:36.109Z][INFO] packages:get-packageinfo --> 200 (1255 ms)
+[2026-07-13T17:03:36.124Z][INFO] packages:get-packageinfo --> 200 (1302 ms)
+[2026-07-13T17:03:36.143Z][INFO] packages:get-packageinfo --> 200 (1253 ms)
+[2026-07-13T17:03:36.155Z][INFO] packages:get-packageinfo --> 200 (1241 ms)
+[2026-07-13T17:03:36.193Z][INFO] packages:get-all-packageinfo --> 200 (7710 ms)

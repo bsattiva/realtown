@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interior Collision Map</title>
+  <style>
+    :root {
+      color: #17212b;
+      background: #f4f1ea;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 28px;
+    }
+    h1, h2 {
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-size: 26px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-top: 28px;
+    }
+    .shell {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+    .meta {
+      margin: 0 0 18px;
+      color: #506070;
+    }
+    .map-wrap {
+      overflow: auto;
+      background: #fffdf8;
+      border: 1px solid #d8d1c2;
+      border-radius: 6px;
+      padding: 12px;
+    }
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      background: #fbfaf5;
+    }
+    .grid {
+      stroke: #d9d4c8;
+      stroke-width: 1;
+    }
+    .axis {
+      fill: #6a7280;
+      font-size: 13px;
+    }
+    .room {
+      stroke: #9aa3ad;
+      stroke-width: 1.5;
+      opacity: 0.72;
+    }
+    .room-label {
+      fill: #203040;
+      font-size: 16px;
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+    .wall {
+      fill: #33383f;
+      stroke: #111820;
+      stroke-width: 1.5;
+      opacity: 0.9;
+    }
+    .wall-label {
+      fill: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .waypoint {
+      fill: #1266d6;
+      stroke: white;
+      stroke-width: 2;
+    }
+    .probe {
+      fill: #e15b2a;
+      stroke: white;
+      stroke-width: 2;
+    }
+    .point-label {
+      fill: #123;
+      font-size: 12px;
+      paint-order: stroke;
+      stroke: #fffdf8;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .probe-label {
+      fill: #8a2f13;
+      font-weight: 700;
+    }
+    .camera-radius {
+      fill: rgba(220, 34, 34, 0.16);
+      stroke: #d42727;
+      stroke-width: 2;
+    }
+    .camera-dot {
+      fill: #d42727;
+      stroke: white;
+      stroke-width: 2;
+    }
+    .camera-label {
+      fill: #a31c1c;
+      font-size: 13px;
+      font-weight: 800;
+      paint-order: stroke;
+      stroke: #fffdf8;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .legend {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin: 12px 0 0;
+      color: #334;
+      font-size: 14px;
+    }
+    .key {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .swatch {
+      width: 18px;
+      height: 12px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border: 1px solid #d8d1c2;
+      margin: 10px 0 24px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e8e1d3;
+      text-align: left;
+      font-size: 14px;
+    }
+    th {
+      background: #ece6d9;
+      font-weight: 800;
+    }
+    td:first-child {
+      font-weight: 700;
+    }
+    code {
+      background: #eee7d8;
+      border-radius: 4px;
+      padding: 2px 5px;
+    }
+    .tables {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <h1>Interior Collision Map</h1>
+    <p class="meta">Plan coordinates use <code>x</code> left/right and <code>z</code> front/back. Wall numbers on the map match the wall table below.</p>
+    <div class="map-wrap">
+      <svg viewBox="0 0 1200 920" role="img" aria-label="Ground floor interior collision map">
+        <rect x="292.27586206896547" y="72" width="615.4482758620691" height="776" fill="#fffdf8" stroke="#786f61" stroke-width="2" />
+        <line class="grid" x1="350.2528735632184" y1="848" x2="350.2528735632184" y2="72" />
+<text class="axis x-axis" x="350.2528735632184" y="872">x -6</text>
+<line class="grid" x1="439.44827586206895" y1="848" x2="439.44827586206895" y2="72" />
+<text class="axis x-axis" x="439.44827586206895" y="872">x -5</text>
+<line class="grid" x1="528.6436781609195" y1="848" x2="528.6436781609195" y2="72" />
+<text class="axis x-axis" x="528.6436781609195" y="872">x -4</text>
+<line class="grid" x1="617.8390804597701" y1="848" x2="617.8390804597701" y2="72" />
+<text class="axis x-axis" x="617.8390804597701" y="872">x -3</text>
+<line class="grid" x1="707.0344827586207" y1="848" x2="707.0344827586207" y2="72" />
+<text class="axis x-axis" x="707.0344827586207" y="872">x -2</text>
+<line class="grid" x1="796.2298850574713" y1="848" x2="796.2298850574713" y2="72" />
+<text class="axis x-axis" x="796.2298850574713" y="872">x -1</text>
+<line class="grid" x1="885.4252873563219" y1="848" x2="885.4252873563219" y2="72" />
+<text class="axis x-axis" x="885.4252873563219" y="872">x 0</text>
+<line class="grid" x1="292.27586206896547" y1="816.7816091954023" x2="907.7241379310345" y2="816.7816091954023" />
+<text class="axis z-axis" x="236.27586206896547" y="820.7816091954023">z -4</text>
+<line class="grid" x1="292.27586206896547" y1="727.5862068965517" x2="907.7241379310345" y2="727.5862068965517" />
+<text class="axis z-axis" x="236.27586206896547" y="731.5862068965517">z -3</text>
+<line class="grid" x1="292.27586206896547" y1="638.3908045977012" x2="907.7241379310345" y2="638.3908045977012" />
+<text class="axis z-axis" x="236.27586206896547" y="642.3908045977012">z -2</text>
+<line class="grid" x1="292.27586206896547" y1="549.1954022988506" x2="907.7241379310345" y2="549.1954022988506" />
+<text class="axis z-axis" x="236.27586206896547" y="553.1954022988506">z -1</text>
+<line class="grid" x1="292.27586206896547" y1="460" x2="907.7241379310345" y2="460" />
+<text class="axis z-axis" x="236.27586206896547" y="464">z 0</text>
+<line class="grid" x1="292.27586206896547" y1="370.8045977011494" x2="907.7241379310345" y2="370.8045977011494" />
+<text class="axis z-axis" x="236.27586206896547" y="374.8045977011494">z 1</text>
+<line class="grid" x1="292.27586206896547" y1="281.60919540229884" x2="907.7241379310345" y2="281.60919540229884" />
+<text class="axis z-axis" x="236.27586206896547" y="285.60919540229884">z 2</text>
+<line class="grid" x1="292.27586206896547" y1="192.41379310344826" x2="907.7241379310345" y2="192.41379310344826" />
+<text class="axis z-axis" x="236.27586206896547" y="196.41379310344826">z 3</text>
+<line class="grid" x1="292.27586206896547" y1="103.21839080459768" x2="907.7241379310345" y2="103.21839080459768" />
+<text class="axis z-axis" x="236.27586206896547" y="107.21839080459768">z 4</text>
+        
+    <rect class="room" x="542.9149425287357" y="331.5586206896552" width="335.37471264367815" height="488.7908045977012" fill="#dceef8" />
+    <text class="room-label" x="710.6022988505747" y="575.9540229885058">Front room</text>
+
+    <rect class="room" x="542.9149425287357" y="99.65057471264365" width="335.37471264367815" height="221.20459770114945" fill="#e7f2d0" />
+    <text class="room-label" x="710.6022988505747" y="210.25287356321837">Kitchen</text>
+
+    <rect class="room" x="411.7977011494253" y="678.528735632184" width="99.89885057471258" height="141.8206896551724" fill="#f8e4c5" />
+    <text class="room-label" x="461.74712643678157" y="749.4390804597701">Lobby / entry</text>
+
+    <rect class="room" x="319.9264367816092" y="331.5586206896552" width="140.03678160919543" height="346.97011494252877" fill="#eadcf7" />
+    <text class="room-label" x="389.9448275862069" y="505.04367816091957">Stair / corridor</text>
+
+    <rect class="room" x="319.9264367816092" y="99.65057471264365" width="149.84827586206896" height="221.20459770114945" fill="#f5dedb" />
+    <text class="room-label" x="394.85057471264366" y="210.25287356321837">Rear left room / stair side</text>
+
+    <rect class="room" x="542.9149425287357" y="667.8252873563218" width="-31.21839080459775" height="61.5448275862069" fill="#fff3b0" />
+    <text class="room-label" x="527.3057471264368" y="698.5977011494252">Central opening</text>
+
+    <rect class="room" x="469.77471264367813" y="320.85517241379307" width="77.60000000000001" height="10.70344827586208" fill="#fff3b0" />
+    <text class="room-label" x="508.57471264367814" y="326.2068965517241">Cross-wall left opening</text>
+
+    <rect class="room" x="639.2459770114942" y="320.85517241379307" width="108.81839080459768" height="10.70344827586208" fill="#fff3b0" />
+    <text class="room-label" x="693.655172413793" y="326.2068965517241">Kitchen doorway</text>
+        
+    <rect class="wall" id="wall-1" x="309.22298850574714" y="94.29885057471265" width="10.70344827586208" height="731.4022988505747" />
+    <text class="wall-label" x="319.22298850574714" y="460">1</text>
+
+    <rect class="wall" id="wall-2" x="878.2896551724139" y="94.29885057471265" width="14.271264367816093" height="731.4022988505747" />
+    <text class="wall-label" x="888.2896551724139" y="460">2</text>
+
+    <rect class="wall" id="wall-3" x="314.57471264367814" y="820.3494252873564" width="97.2229885057472" height="10.70344827586208" />
+    <text class="wall-label" x="363.18620689655177" y="832.3494252873564">3</text>
+
+    <rect class="wall" id="wall-4" x="511.69655172413786" y="820.3494252873564" width="373.728735632184" height="10.70344827586208" />
+    <text class="wall-label" x="698.5609195402299" y="832.3494252873564">4</text>
+
+    <rect class="wall" id="wall-5" x="314.57471264367814" y="88.94712643678156" width="570.8505747126437" height="10.70344827586208" />
+    <text class="wall-label" x="600" y="100.94712643678156">5</text>
+
+    <rect class="wall" id="wall-6" x="532.2114942528735" y="729.3701149425287" width="10.70344827586208" height="82.95172413793105" />
+    <text class="wall-label" x="542.2114942528735" y="770.8459770114943">6</text>
+
+    <rect class="wall" id="wall-7" x="532.2114942528735" y="326.2068965517241" width="10.70344827586208" height="341.6183908045977" />
+    <text class="wall-label" x="542.2114942528735" y="497.01609195402295">7</text>
+
+    <rect class="wall" id="wall-8" x="532.2114942528735" y="94.29885057471265" width="10.70344827586208" height="231.90804597701148" />
+    <text class="wall-label" x="542.2114942528735" y="210.25287356321837">8</text>
+
+    <rect class="wall" id="wall-9" x="447.4758620689655" y="678.528735632184" width="10.70344827586208" height="141.8206896551724" />
+    <text class="wall-label" x="457.4758620689655" y="749.4390804597701">9</text>
+
+    <rect class="wall" id="wall-10" x="459.9632183908046" y="326.2068965517241" width="21.406896551724078" height="352.3218390804598" />
+    <text class="wall-label" x="470.6666666666667" y="502.36781609195407">10</text>
+
+    <rect class="wall" id="wall-11" x="314.57471264367814" y="320.85517241379307" width="155.20000000000002" height="10.70344827586208" />
+    <text class="wall-label" x="392.17471264367816" y="332.85517241379307">11</text>
+
+    <rect class="wall" id="wall-12" x="547.3747126436781" y="320.85517241379307" width="91.87126436781612" height="10.70344827586208" />
+    <text class="wall-label" x="593.3103448275862" y="332.85517241379307">12</text>
+
+    <rect class="wall" id="wall-13" x="748.064367816092" y="320.85517241379307" width="137.3609195402299" height="10.70344827586208" />
+    <text class="wall-label" x="816.744827586207" y="332.85517241379307">13</text>
+        
+  <circle class="waypoint" cx="501.8850574712644" cy="797.1586206896551" r="5" />
+  <text class="point-label" x="509.8850574712644" y="789.1586206896551">frontDoor</text>
+
+  <circle class="waypoint" cx="501.8850574712644" cy="797.1586206896551" r="5" />
+  <text class="point-label" x="509.8850574712644" y="789.1586206896551">frontDoorInner</text>
+
+  <circle class="waypoint" cx="501.8850574712644" cy="687.448275862069" r="5" />
+  <text class="point-label" x="509.8850574712644" y="679.448275862069">entryHall</text>
+
+  <circle class="waypoint" cx="506.34482758620686" cy="687.448275862069" r="5" />
+  <text class="point-label" x="514.3448275862069" y="679.448275862069">corridorEntry</text>
+
+  <circle class="waypoint" cx="537.5632183908046" cy="699.0436781609195" r="5" />
+  <text class="point-label" x="545.5632183908046" y="691.0436781609195">centralOpening</text>
+
+  <circle class="waypoint" cx="698.1149425287357" cy="691.9080459770115" r="5" />
+  <text class="point-label" x="706.1149425287357" y="683.9080459770115">frontRoom</text>
+
+  <circle class="waypoint" cx="506.34482758620686" cy="352.9655172413793" r="5" />
+  <text class="point-label" x="514.3448275862069" y="344.9655172413793">corridor</text>
+
+  <circle class="waypoint" cx="506.34482758620686" cy="297.66436781609195" r="5" />
+  <text class="point-label" x="514.3448275862069" y="289.66436781609195">leftCrossOpening</text>
+
+  <circle class="waypoint" cx="702.5747126436781" cy="297.66436781609195" r="5" />
+  <text class="point-label" x="710.5747126436781" y="289.66436781609195">kitchenDoorway</text>
+
+  <circle class="waypoint" cx="702.5747126436781" cy="187.95402298850576" r="5" />
+  <text class="point-label" x="710.5747126436781" y="179.95402298850576">kitchen</text>
+        
+  <circle class="probe" cx="479.58620689655174" cy="747.209195402299" r="7" />
+  <text class="point-label probe-label" x="489.58620689655174" y="765.209195402299">Lobby wall repro start</text>
+
+  <circle class="probe" cx="462.63908045977007" cy="747.209195402299" r="7" />
+  <text class="point-label probe-label" x="472.63908045977007" y="765.209195402299">Allowed close-to-wall target</text>
+
+  <circle class="probe" cx="702.5747126436781" cy="187.95402298850576" r="7" />
+  <text class="point-label probe-label" x="712.5747126436781" y="205.95402298850576">Kitchen center</text>
+        
+  <circle class="camera-radius" cx="702.5747126436781" cy="187.95402298850576" r="7.135632183908046" />
+  <circle class="camera-dot" cx="702.5747126436781" cy="187.95402298850576" r="5" />
+  <text class="camera-label" x="716.5747126436781" y="173.95402298850576">Camera marker: kitchen r=0.08</text>
+
+      </svg>
+      <div class="legend">
+        <span class="key"><span class="swatch" style="background:#33383f"></span>Named wall rectangle</span>
+        <span class="key"><span class="swatch" style="background:#1266d6"></span>Reachability waypoint</span>
+        <span class="key"><span class="swatch" style="background:#e15b2a"></span>Test probe point</span>
+        <span class="key"><span class="swatch" style="background:#d42727"></span>Camera centre and radius</span>
+      </div>
+    </div>
+
+    <section class="tables">
+      <h2>Walls</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Name</th><th>xMin</th><th>xMax</th><th>zMin</th><th>zMax</th></tr>
+        </thead>
+        <tbody>
+  <tr>
+    <td>1</td>
+    <td>left exterior wall</td>
+    <td>-6.46</td>
+    <td>-6.34</td>
+    <td>-4.10</td>
+    <td>4.10</td>
+  </tr>
+
+  <tr>
+    <td>2</td>
+    <td>party wall</td>
+    <td>-0.08</td>
+    <td>0.08</td>
+    <td>-4.10</td>
+    <td>4.10</td>
+  </tr>
+
+  <tr>
+    <td>3</td>
+    <td>front wall left of door</td>
+    <td>-6.40</td>
+    <td>-5.31</td>
+    <td>-4.16</td>
+    <td>-4.04</td>
+  </tr>
+
+  <tr>
+    <td>4</td>
+    <td>front wall right of door</td>
+    <td>-4.19</td>
+    <td>0.00</td>
+    <td>-4.16</td>
+    <td>-4.04</td>
+  </tr>
+
+  <tr>
+    <td>5</td>
+    <td>back wall</td>
+    <td>-6.40</td>
+    <td>0.00</td>
+    <td>4.04</td>
+    <td>4.16</td>
+  </tr>
+
+  <tr>
+    <td>6</td>
+    <td>central wall front segment</td>
+    <td>-3.96</td>
+    <td>-3.84</td>
+    <td>-3.95</td>
+    <td>-3.02</td>
+  </tr>
+
+  <tr>
+    <td>7</td>
+    <td>central wall back segment</td>
+    <td>-3.96</td>
+    <td>-3.84</td>
+    <td>-2.33</td>
+    <td>1.50</td>
+  </tr>
+
+  <tr>
+    <td>8</td>
+    <td>kitchen left wall</td>
+    <td>-3.96</td>
+    <td>-3.84</td>
+    <td>1.50</td>
+    <td>4.10</td>
+  </tr>
+
+  <tr>
+    <td>9</td>
+    <td>front lobby left wall</td>
+    <td>-4.91</td>
+    <td>-4.79</td>
+    <td>-4.04</td>
+    <td>-2.45</td>
+  </tr>
+
+  <tr>
+    <td>10</td>
+    <td>stair corridor wall</td>
+    <td>-4.77</td>
+    <td>-4.53</td>
+    <td>-2.45</td>
+    <td>1.50</td>
+  </tr>
+
+  <tr>
+    <td>11</td>
+    <td>cross wall left segment</td>
+    <td>-6.40</td>
+    <td>-4.66</td>
+    <td>1.44</td>
+    <td>1.56</td>
+  </tr>
+
+  <tr>
+    <td>12</td>
+    <td>cross wall middle segment</td>
+    <td>-3.79</td>
+    <td>-2.76</td>
+    <td>1.44</td>
+    <td>1.56</td>
+  </tr>
+
+  <tr>
+    <td>13</td>
+    <td>cross wall right segment</td>
+    <td>-1.54</td>
+    <td>0.00</td>
+    <td>1.44</td>
+    <td>1.56</td>
+  </tr></tbody>
+      </table>
+
+      <h2>Rooms And Named Areas</h2>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>xMin</th><th>xMax</th><th>zMin</th><th>zMax</th></tr>
+        </thead>
+        <tbody>
+  <tr>
+    <td>Front room</td>
+    <td>-3.84</td>
+    <td>-0.08</td>
+    <td>-4.04</td>
+    <td>1.44</td>
+  </tr>
+
+  <tr>
+    <td>Kitchen</td>
+    <td>-3.84</td>
+    <td>-0.08</td>
+    <td>1.56</td>
+    <td>4.04</td>
+  </tr>
+
+  <tr>
+    <td>Lobby / entry</td>
+    <td>-5.31</td>
+    <td>-4.19</td>
+    <td>-4.04</td>
+    <td>-2.45</td>
+  </tr>
+
+  <tr>
+    <td>Stair / corridor</td>
+    <td>-6.34</td>
+    <td>-4.77</td>
+    <td>-2.45</td>
+    <td>1.44</td>
+  </tr>
+
+  <tr>
+    <td>Rear left room / stair side</td>
+    <td>-6.34</td>
+    <td>-4.66</td>
+    <td>1.56</td>
+    <td>4.04</td>
+  </tr>
+
+  <tr>
+    <td>Central opening</td>
+    <td>-3.84</td>
+    <td>-4.19</td>
+    <td>-3.02</td>
+    <td>-2.33</td>
+  </tr>
+
+  <tr>
+    <td>Cross-wall left opening</td>
+    <td>-4.66</td>
+    <td>-3.79</td>
+    <td>1.44</td>
+    <td>1.56</td>
+  </tr>
+
+  <tr>
+    <td>Kitchen doorway</td>
+    <td>-2.76</td>
+    <td>-1.54</td>
+    <td>1.44</td>
+    <td>1.56</td>
+  </tr></tbody>
+      </table>
+
+      <h2>Waypoints</h2>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>x</th><th>z</th></tr>
+        </thead>
+        <tbody>
+  <tr>
+    <td>frontDoor</td>
+    <td>-4.30</td>
+    <td>-3.78</td>
+  </tr>
+
+  <tr>
+    <td>frontDoorInner</td>
+    <td>-4.30</td>
+    <td>-3.78</td>
+  </tr>
+
+  <tr>
+    <td>entryHall</td>
+    <td>-4.30</td>
+    <td>-2.55</td>
+  </tr>
+
+  <tr>
+    <td>corridorEntry</td>
+    <td>-4.25</td>
+    <td>-2.55</td>
+  </tr>
+
+  <tr>
+    <td>centralOpening</td>
+    <td>-3.90</td>
+    <td>-2.68</td>
+  </tr>
+
+  <tr>
+    <td>frontRoom</td>
+    <td>-2.10</td>
+    <td>-2.60</td>
+  </tr>
+
+  <tr>
+    <td>corridor</td>
+    <td>-4.25</td>
+    <td>1.20</td>
+  </tr>
+
+  <tr>
+    <td>leftCrossOpening</td>
+    <td>-4.25</td>
+    <td>1.82</td>
+  </tr>
+
+  <tr>
+    <td>kitchenDoorway</td>
+    <td>-2.05</td>
+    <td>1.82</td>
+  </tr>
+
+  <tr>
+    <td>kitchen</td>
+    <td>-2.05</td>
+    <td>3.05</td>
+  </tr></tbody>
+      </table>
+
+      <h2>Probe Points</h2>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>x</th><th>z</th></tr>
+        </thead>
+        <tbody>
+  <tr>
+    <td>Lobby wall repro start</td>
+    <td>-4.55</td>
+    <td>-3.22</td>
+  </tr>
+
+  <tr>
+    <td>Allowed close-to-wall target</td>
+    <td>-4.74</td>
+    <td>-3.22</td>
+  </tr>
+
+  <tr>
+    <td>Kitchen center</td>
+    <td>-2.05</td>
+    <td>3.05</td>
+  </tr></tbody>
+      </table>
+
+      <h2>Camera Marker</h2>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>x</th><th>z</th><th>radius</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Camera marker: kitchen</td><td>-2.05</td><td>3.05</td><td>0.08</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
