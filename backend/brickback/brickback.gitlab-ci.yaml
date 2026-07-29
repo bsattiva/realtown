@@ -1,0 +1,80 @@
+stages:
+  - build
+  - deploy
+  - smoke
+
+variables:
+  DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_TLS_CERTDIR: ""
+  DOCKER_DRIVER: overlay2
+  SPRINGBOOT_IMAGE: "$CI_REGISTRY_IMAGE/springboot:$CI_COMMIT_SHA"
+  KEYCLOAK_IMAGE: "$CI_REGISTRY_IMAGE/keycloak:$CI_COMMIT_SHA"
+  DEPLOY_PATH: "/opt/brickback"
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == "master"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+build_images:
+  stage: build
+  image: docker:27-cli
+  tags:
+    - saas-linux-small-amd64
+  services:
+    - name: docker:27-dind
+      alias: docker
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+  script:
+    - docker build -t "$SPRINGBOOT_IMAGE" -t "$CI_REGISTRY_IMAGE/springboot:latest" .
+    - docker build -f Dockerfile.keycloak -t "$KEYCLOAK_IMAGE" -t "$CI_REGISTRY_IMAGE/keycloak:latest" .
+    - docker push "$SPRINGBOOT_IMAGE"
+    - docker push "$CI_REGISTRY_IMAGE/springboot:latest"
+    - docker push "$KEYCLOAK_IMAGE"
+    - docker push "$CI_REGISTRY_IMAGE/keycloak:latest"
+
+deploy_to_server:
+  stage: deploy
+  image: alpine:3.20
+  tags:
+    - saas-linux-small-amd64
+  needs:
+    - build_images
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == "master"'
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - tr -d '\r' < "$DEPLOY_SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+    - chmod 600 ~/.ssh/id_ed25519
+    - ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+  script:
+    - ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" "mkdir -p '$DEPLOY_PATH/nginx'"
+    - scp -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes deploy/docker-compose.prod.yml "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/docker-compose.prod.yml"
+    - scp -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes deploy/deploy.sh "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/deploy.sh"
+    - scp -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes nginx/prod.conf.template "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/nginx/prod.conf.template"
+    - scp -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes nginx/entrypoint.sh "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/nginx/entrypoint.sh"
+    - ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" "printf '%s\n' 'SPRINGBOOT_IMAGE=$SPRINGBOOT_IMAGE' 'KEYCLOAK_IMAGE=$KEYCLOAK_IMAGE' > '$DEPLOY_PATH/.image.env'"
+    - printf '%s' "$CI_REGISTRY_PASSWORD" | ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" "docker login '$CI_REGISTRY' -u '$CI_REGISTRY_USER' --password-stdin"
+    - ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" "chmod +x '$DEPLOY_PATH/deploy.sh' '$DEPLOY_PATH/nginx/entrypoint.sh' && APP_DIR='$DEPLOY_PATH' '$DEPLOY_PATH/deploy.sh'"
+
+prod_smoke_test:
+  stage: smoke
+  image: mcr.microsoft.com/playwright/java:v1.52.0-noble
+  tags:
+    - saas-linux-small-amd64
+  needs:
+    - deploy_to_server
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == "master"'
+  variables:
+    RUN_PROD_E2E: "true"
+    PROD_E2E_HEADLESS: "true"
+    PROD_E2E_VERIFY_RESET_EMAIL: "false"
+  script:
+    - sh ./mvnw -q -Dtest=ProdWalledSmokeE2ETest test

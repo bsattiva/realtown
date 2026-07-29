@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registration Successful</title>
+    <meta charset="UTF-8">
+    <script th:inline="javascript">
+        window.REGISTRATION_SUCCESS = {
+            returnTo: [[${returnTo}]],
+            returnToOrigin: [[${returnToOrigin}]],
+            welcomePackageUnits: [[${welcomePackageUnits}]]
+        };
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 430px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            margin: 0 0 14px;
+        }
+
+        p {
+            color: #4a5568;
+            line-height: 1.45;
+            margin: 0 0 18px;
+        }
+
+        a {
+            display: block;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #4CAF50;
+            color: white;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        .primary:hover {
+            background: #45a049;
+        }
+
+        .secondary {
+            color: #4a5568;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Welcome to the neighbourhood</h2>
+    <p>Your account was created. Use the verification link we sent before logging in.</p>
+    <p>Your residential welcome package is waiting in your profile: 100 coins to help you begin.</p>
+    <a id="login-link" class="primary"
+       th:href="${returnTo != null && !#strings.isEmpty(returnTo)} ? @{/auth/real-login(returnTo=${returnTo})} : @{/oauth2/authorization/keycloak}">Go to login</a>
+    <a id="register-another-link" class="secondary"
+       th:href="${returnTo != null && !#strings.isEmpty(returnTo)} ? @{/register-form(returnTo=${returnTo})} : @{/register-form}">Register another account</a>
+</div>
+<script>
+    (function () {
+        const config = window.REGISTRATION_SUCCESS || {};
+        if (!config.returnToOrigin || !window.opener || window.opener.closed) {
+            return;
+        }
+
+        window.opener.postMessage({
+            type: "brickback-registration-complete",
+            returnTo: config.returnTo,
+            welcomePackageUnits: config.welcomePackageUnits
+        }, config.returnToOrigin);
+    })();
+</script>
+</body>
+</html>

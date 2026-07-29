@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Admin Login</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 32px 16px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            background: #f6f7f9;
+            color: #20242a;
+        }
+
+        main {
+            width: min(460px, calc(100vw - 32px));
+            padding: 28px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 26px;
+        }
+
+        p {
+            margin: 0 0 18px;
+            color: #5b6470;
+            line-height: 1.45;
+        }
+
+        .current-user {
+            padding: 10px;
+            border-radius: 6px;
+            background: #f0f2f5;
+            color: #20242a;
+            overflow-wrap: anywhere;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 6px;
+            background: #20242a;
+            color: white;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Admin Login Required</h1>
+    <p class="current-user" th:if="${email}" th:text="'Current user: ' + ${email}">Current user</p>
+    <p>This area needs a super-admin account.</p>
+    <form method="post" action="/emit-coins/admin-login">
+        <button type="submit">Sign In As Admin</button>
+    </form>
+</main>
+</body>
+</html>

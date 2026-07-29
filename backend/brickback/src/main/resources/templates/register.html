@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register</title>
+    <meta charset="UTF-8">
+    <script th:inline="javascript">
+        window.APP_CONFIG = {
+            baseUrl: [[${baseUrl}]],
+            returnTo: [[${returnTo}]]
+        };
+    </script>
+    <script th:src="@{/js/service.js}" defer></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #4CAF50;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row input {
+            width: 50%;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Create Account</h2>
+
+    <!-- optional error -->
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <form method="post" action="/register-form">
+
+        <div class="row">
+            <input type="text" id="firstName" placeholder="First name" required />
+            <input type="text" id="lastName" placeholder="Last name" required />
+        </div>
+
+        <input type="text" id="userName" placeholder="Username" required />
+
+        <input type="email" id="email" placeholder="Email address" required />
+
+        <input type="password" id="password" placeholder="Password" required />
+
+        <input type="password" id="confirmPassword" placeholder="Confirm password" required />
+
+        <button type="button" id="register-submit">Register</button>
+    </form>
+</div>
+
+</body>
+</html>

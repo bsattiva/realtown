@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Admin</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 32px 16px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            background: #f6f7f9;
+            color: #20242a;
+        }
+
+        main {
+            width: min(720px, calc(100vw - 32px));
+            margin: 0 auto;
+            padding: 28px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        p {
+            color: #5b6470;
+            line-height: 1.45;
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        label {
+            display: grid;
+            gap: 7px;
+            font-weight: 700;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #c7ccd4;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        button {
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 6px;
+            background: #20242a;
+            color: white;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin: 24px 0 20px;
+            border-bottom: 1px solid #e1e5ea;
+        }
+
+        .tab-button {
+            border: 0;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            padding: 10px 12px;
+            background: transparent;
+            color: #5b6470;
+        }
+
+        .tab-button:hover {
+            background: #f0f2f5;
+            color: #20242a;
+        }
+
+        .tab-button.active {
+            border-bottom-color: #20242a;
+            color: #20242a;
+        }
+
+        .tab-panel.hidden {
+            display: none;
+        }
+
+        .notice,
+        .error {
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .notice {
+            background: #e8f5ee;
+            color: #125932;
+        }
+
+        .error {
+            background: #ffecec;
+            color: #8d1d1d;
+        }
+
+        .meta {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Finance Admin</h1>
+    <p class="meta" th:text="'Signed in as ' + ${email}">Signed in</p>
+
+    <nav class="tabs" aria-label="Finance admin sections">
+        <button class="tab-button active" type="button" data-tab-target="emission">Emit Coins</button>
+        <button class="tab-button" type="button" data-tab-target="user-grant">User Grant</button>
+    </nav>
+
+    <section class="tab-panel" data-tab-panel="emission">
+        <h2>Emit Coins</h2>
+        <p>Create a delayed coin emission request. The request will wait for the configured cancellation window before execution.</p>
+
+        <p class="notice" th:if="${message}" th:text="${message}"></p>
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+
+        <form method="post" action="/emit-coins">
+            <label for="amount">Coins to emit
+                <input id="amount" name="amount" type="number" min="1" step="1" required autofocus>
+            </label>
+            <button type="submit">Request Emission</button>
+        </form>
+    </section>
+
+    <section class="tab-panel hidden" data-tab-panel="user-grant">
+        <h2>User Grant</h2>
+        <p>Mint central-bank coins if needed and transfer the requested amount to an existing user.</p>
+
+        <p class="notice" th:if="${grantMessage}" th:text="${grantMessage}"></p>
+        <p class="error" th:if="${grantError}" th:text="${grantError}"></p>
+
+        <form method="post" action="/emit-coins/user-grant">
+            <label for="targetEmail">User email
+                <input id="targetEmail" name="targetEmail" type="email" required>
+            </label>
+            <label for="grantAmount">Coins to add
+                <input id="grantAmount" name="amount" type="number" min="1" step="1" required>
+            </label>
+            <button type="submit">Add User Coins</button>
+        </form>
+    </section>
+</main>
+<script>
+(() => {
+    const tabButtons = [...document.querySelectorAll("[data-tab-target]")];
+    const tabPanels = [...document.querySelectorAll("[data-tab-panel]")];
+    const openTab = (name) => {
+        tabButtons.forEach((button) => button.classList.toggle("active", button.dataset.tabTarget === name));
+        tabPanels.forEach((panel) => panel.classList.toggle("hidden", panel.dataset.tabPanel !== name));
+    };
+    tabButtons.forEach((button) => button.addEventListener("click", () => openTab(button.dataset.tabTarget)));
+    const initialTab = new URLSearchParams(window.location.search).get("tab");
+    if (initialTab) {
+        openTab(initialTab);
+    }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+version: '3.8'
+
+networks:
+  veriboy-net:
+    driver: bridge
+
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: user
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    networks:
+      - veriboy-net
+
+  keycloak:
+    build:
+      context: .
+      dockerfile: Dockerfile.keycloak
+    command: start-dev --import-realm
+    env_file:
+      - .env
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_PASSWORD}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/user
+      KC_DB_USERNAME: ${POSTGRES_USER}
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      APP_BASE_URL: keycloack:8081
+      KC_HOSTNAME_URL: ${KEYCLOAK_BROWSER_URL:-http://localhost:8083}
+      KC_HOSTNAME_ADMIN_URL: ${KEYCLOAK_BROWSER_URL:-http://localhost:8083}
+      BRICKBACK_FORGOT_PASSWORD_URL: ${BRICKBACK_FORGOT_PASSWORD_URL:-${BASE_URL:-http://localhost:8081}/forgot-password}
+      JAVA_OPTS_APPEND: "-Djava.net.preferIPv4Stack=true"
+    depends_on:
+      - postgres
+      - mailpit
+
+    ports:
+      - "${KEYCLOAK_PORT_HOST:-8083}:8080"  # maps container 8080 to host
+    networks:
+      - veriboy-net
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+    networks:
+      - veriboy-net
+
+  springboot:
+    build: .
+    env_file:
+      - .env
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/user
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      KEYCLOAK_URL: http://keycloak:8080
+      EXTERNAL_URL: http://keycloak:8080
+      APP_BASE_URL: ${APP_BASE_URL:-localhost:8081}
+      BASE_URL: ${BASE_URL:-http://localhost:8081}
+      KEYCLOAK_HOST: keycloak
+      KEYCLOAK_PORT: 8080
+      KEYCLOAK_BROWSER_URL: ${KEYCLOAK_BROWSER_URL:-http://localhost:8083}
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      SPRING_MAIL_HOST: ${MAIL_HOST:-mailpit}
+      SPRING_MAIL_PORT: ${MAIL_PORT:-1025}
+      SPRING_MAIL_USERNAME: ${MAIL_USER:-}
+      SPRING_MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: ${MAIL_STARTTLS_ENABLE:-false}
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_SSL_ENABLE: ${MAIL_SSL_ENABLE:-false}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@brickback.test}
+      FINANCE_INTERNAL_BASE_URL: http://financeback:8091
+      FINANCE_INTERNAL_TOKEN: ${FINANCE_INTERNAL_TOKEN:-dev-finance-token}
+    depends_on:
+      - postgres
+      - keycloak
+      - mailpit
+      - financeback
+    ports:
+      - "${APP_PORT_HOST:-8081}:8081"
+    networks:
+      - veriboy-net
+
+  financeback:
+    build:
+      context: ../financeback
+      dockerfile: Dockerfile
+    environment:
+      FINANCEBACK_DATASOURCE_URL: jdbc:postgresql://postgres:5432/real
+      FINANCEBACK_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      FINANCEBACK_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      FINANCE_INTERNAL_TOKEN: ${FINANCE_INTERNAL_TOKEN:-dev-finance-token}
+      FINANCE_EMISSION_DELAY: ${FINANCE_EMISSION_DELAY:-PT15M}
+      FINANCE_EXECUTOR_FIXED_DELAY_MS: ${FINANCE_EXECUTOR_FIXED_DELAY_MS:-30000}
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_USER: ${MAIL_USER:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
+      MAIL_STARTTLS_ENABLE: ${MAIL_STARTTLS_ENABLE:-false}
+      MAIL_SSL_ENABLE: ${MAIL_SSL_ENABLE:-false}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@brickback.test}
+    depends_on:
+      - postgres
+      - mailpit
+    expose:
+      - "8091"
+    networks:
+      - veriboy-net
+
+  nginx:
+    image: nginx:stable-alpine
+    container_name: ${NGINX_CONTAINER_NAME:-brickback-nginx}
+    ports:
+      - "${NGINX_PORT:-80}:80"
+    environment:
+      SERVER_NAME: ${SERVER_NAME}
+      APP_HOST: ${APP_HOST}
+      APP_PORT: ${APP_PORT}
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+    depends_on:
+      - springboot
+    restart: unless-stopped
+    networks:
+      - veriboy-net
+volumes:
+  pgdata:
+

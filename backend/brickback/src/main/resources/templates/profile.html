@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Profile</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 16px;
+            box-sizing: border-box;
+            background: #f5f7fa;
+            color: #1f2933;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            width: min(880px, calc(100vw - 32px));
+            margin: 0 auto;
+            padding: 28px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 26px;
+        }
+
+        p {
+            margin: 0 0 18px;
+            color: #52606d;
+            line-height: 1.45;
+        }
+
+        .balance {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-top: 1px solid #e4e7eb;
+            border-bottom: 1px solid #e4e7eb;
+        }
+
+        .balance strong {
+            font-size: 28px;
+        }
+
+        .balance-link {
+            border: 0;
+            padding: 0;
+            background: transparent;
+            color: #0f5e9c;
+            cursor: pointer;
+            font: inherit;
+            font-size: 28px;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin: 22px 0 18px;
+            border-bottom: 1px solid #e4e7eb;
+        }
+
+        .tab-button {
+            border: 0;
+            border-bottom: 3px solid transparent;
+            padding: 10px 12px;
+            background: transparent;
+            cursor: pointer;
+            color: #52606d;
+            font-weight: 700;
+        }
+
+        .tab-button:hover {
+            color: #102a43;
+            background: #f0f4f8;
+        }
+
+        .tab-button.active {
+            border-bottom-color: #0f5e9c;
+            color: #102a43;
+        }
+
+        .tab-panel.hidden {
+            display: none;
+        }
+
+        .section-trail {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            color: #52606d;
+            font-size: 13px;
+        }
+
+        .section-trail strong {
+            color: #102a43;
+        }
+
+        .text-button {
+            border: 0;
+            padding: 0;
+            background: transparent;
+            color: #0f5e9c;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .text-button:hover {
+            color: #0b4f84;
+        }
+
+        .finance-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .finance-panel {
+            padding: 16px;
+            border: 1px solid #d9e2ec;
+            border-radius: 8px;
+            background: #fbfcfe;
+        }
+
+        .finance-panel h2 {
+            margin: 0 0 12px;
+            font-size: 18px;
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+            margin-bottom: 12px;
+            color: #334e68;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input[type="number"],
+        input[type="file"] {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px 11px;
+            border: 1px solid #bcccdc;
+            border-radius: 6px;
+            background: #fff;
+            color: #1f2933;
+            font: inherit;
+        }
+
+        .primary-button,
+        .secondary-button {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .primary-button {
+            border: 1px solid #0f5e9c;
+            background: #0f5e9c;
+            color: #fff;
+        }
+
+        .secondary-button {
+            border: 1px solid #486581;
+            background: #fff;
+            color: #243b53;
+        }
+
+        .primary-button:hover {
+            background: #0b4f84;
+        }
+
+        .secondary-button:hover {
+            background: #f0f4f8;
+        }
+
+        .primary-button:disabled,
+        .secondary-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        .cash-result {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #d9e2ec;
+        }
+
+        .cash-result.hidden {
+            display: none;
+        }
+
+        .cash-result img {
+            display: block;
+            width: min(220px, 100%);
+            height: auto;
+            margin: 8px 0 12px;
+            image-rendering: pixelated;
+        }
+
+        .cash-code {
+            overflow-wrap: anywhere;
+            padding: 8px;
+            border-radius: 6px;
+            background: #edf2f7;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            color: #102a43;
+        }
+
+        .cash-list {
+            margin: 8px 0 12px;
+            padding: 0;
+            color: #334e68;
+            font-size: 13px;
+            line-height: 1.5;
+            list-style: none;
+        }
+
+        .cash-folder-actions {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .cash-folder-actions .secondary-button {
+            width: auto;
+        }
+
+        .cash-folder-path {
+            margin-bottom: 10px;
+            color: #52606d;
+            font-size: 12px;
+        }
+
+        .cash-note-row {
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e4e7eb;
+        }
+
+        .cash-note-row.unavailable {
+            opacity: 0.62;
+        }
+
+        .cash-note-row input {
+            width: 16px;
+            height: 16px;
+        }
+
+        .cash-note-main {
+            min-width: 0;
+        }
+
+        .cash-note-title {
+            overflow: hidden;
+            color: #102a43;
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cash-note-meta {
+            overflow-wrap: anywhere;
+            color: #627d98;
+            font-size: 12px;
+        }
+
+        .cash-note-value {
+            color: #102a43;
+            font-weight: 700;
+        }
+
+        .cash-note-status {
+            min-width: 58px;
+            padding: 3px 7px;
+            border-radius: 999px;
+            background: #e8f5e9;
+            color: #1b5e20;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .cash-note-status.spent,
+        .cash-note-status.missing {
+            background: #ffebe6;
+            color: #b42318;
+        }
+
+        .cash-note-total {
+            min-height: 18px;
+            margin: -4px 0 12px;
+            color: #52606d;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-line {
+            min-height: 20px;
+            margin-top: 10px;
+            color: #52606d;
+            font-size: 13px;
+        }
+
+        .status-line.error {
+            color: #b42318;
+            font-weight: 700;
+        }
+
+        .package {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 6px;
+            background: #e8f5e9;
+            color: #1b5e20;
+            font-weight: 700;
+        }
+
+        .danger-zone {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid #e4e7eb;
+        }
+
+        .test-zone {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #e4e7eb;
+        }
+
+        .danger-zone p,
+        .test-zone p {
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .danger-zone p {
+            color: #7b1e1e;
+        }
+
+        .test-zone p {
+            color: #52606d;
+        }
+
+        .delete-account-button,
+        .reset-welcome-button {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .reset-welcome-button {
+            border: 1px solid #1f2933;
+            background: #1f2933;
+            color: #fff;
+        }
+
+        .delete-account-button {
+            border: 1px solid #b42318;
+            background: #b42318;
+            color: #fff;
+        }
+
+        .reset-welcome-button:hover {
+            background: #111827;
+        }
+
+        .delete-account-button:hover {
+            background: #8f1d16;
+        }
+
+        @media (max-width: 720px) {
+            .finance-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="card"
+      th:attr="data-bank-id=${bankId},data-owner-uuid=${ownerUuid},data-balance=${summary.balanceUnits()}">
+    <h1>Your Profile</h1>
+    <p th:text="${email}">you@example.com</p>
+
+    <section class="balance" id="balance">
+        <span>Coin balance</span>
+        <button class="balance-link" type="button" data-tab-target="finance" th:text="${summary.balanceUnits()}">0</button>
+    </section>
+
+    <nav class="tabs" aria-label="Profile sections">
+        <button class="tab-button active" type="button" data-tab-target="overview">Overview</button>
+        <button class="tab-button" type="button" data-tab-target="finance">Finance</button>
+    </nav>
+
+    <section class="tab-panel" data-tab-panel="overview">
+        <div class="package" th:if="${summary.residentialWelcomePackageGranted()}">
+            Residential welcome package received.
+        </div>
+
+        <section class="test-zone">
+            <p>Temporary testing control. This signs you out and makes the next verified login show the residential welcome overlay again.</p>
+            <form method="post" th:action="@{/profile/reset-welcome-test}" onsubmit="return confirm('Reset welcome overlay test state and sign out?');">
+                <input type="hidden" name="returnTo" th:value="${returnTo}" />
+                <button class="reset-welcome-button" type="submit">Reset Welcome Overlay Test</button>
+            </form>
+        </section>
+
+        <section class="danger-zone">
+            <p>Temporary testing control. This deletes your Brickback account and signs you out.</p>
+            <form method="post" th:action="@{/profile/delete-account}" onsubmit="return confirm('Delete this account for testing? This cannot be undone.');">
+                <input type="hidden" name="returnTo" th:value="${returnTo}" />
+                <button class="delete-account-button" type="submit">Delete Account</button>
+            </form>
+        </section>
+    </section>
+
+    <section class="tab-panel hidden" data-tab-panel="finance">
+        <div class="section-trail">
+            <span>Profile / <strong>Finance</strong></span>
+            <button class="text-button" type="button" data-tab-target="overview">Back to overview</button>
+        </div>
+        <div class="finance-grid">
+            <section class="finance-panel">
+                <h2>Create Cash</h2>
+                <label class="field">
+                    Coins to move into cash
+                    <input id="cashAmount" type="number" min="1" step="1" inputmode="numeric" />
+                </label>
+                <button class="primary-button" id="createCashButton" type="button">Create Cash Note</button>
+                <div class="status-line" id="createCashStatus"></div>
+                <div class="cash-result hidden" id="createCashResult">
+                    <strong id="createCashAmount"></strong>
+                    <img id="createCashQr" alt="Cash note QR code" />
+                    <div class="cash-code" id="createCashCode"></div>
+                    <button class="secondary-button" id="downloadCashButton" type="button">Save Cash Note</button>
+                </div>
+            </section>
+
+            <section class="finance-panel">
+                <h2>Consolidate Cash</h2>
+                <div class="cash-folder-actions">
+                    <button class="secondary-button" id="chooseCashFolderButton" type="button">Choose Cash Folder</button>
+                    <button class="secondary-button" id="refreshCashFolderButton" type="button" disabled>Refresh</button>
+                    <button class="secondary-button" id="deleteSpentCashButton" type="button" disabled>Delete Spent Notes</button>
+                </div>
+                <div class="cash-folder-path" id="cashFolderPath">No cash folder selected.</div>
+                <input id="cashFiles" type="file" accept="application/json,.json" multiple hidden />
+                <ul class="cash-list" id="selectedCashNotes"></ul>
+                <div class="cash-note-total" id="selectedCashTotal"></div>
+                <label class="field">
+                    New note amount
+                    <input id="consolidateAmount" type="number" min="1" step="1" inputmode="numeric" />
+                </label>
+                <button class="primary-button" id="consolidateCashButton" type="button" disabled>Consolidate Selected Notes</button>
+                <div class="status-line" id="consolidateCashStatus"></div>
+                <div class="cash-result hidden" id="consolidateCashResult">
+                    <strong id="consolidateCashAmount"></strong>
+                    <img id="consolidateCashQr" alt="Consolidated cash note QR code" />
+                    <div class="cash-code" id="consolidateCashCode"></div>
+                    <button class="secondary-button" id="downloadConsolidatedCashButton" type="button">Save New Note</button>
+                    <div class="cash-result hidden" id="changeCashResult">
+                        <strong id="changeCashAmount"></strong>
+                        <img id="changeCashQr" alt="Change cash note QR code" />
+                        <div class="cash-code" id="changeCashCode"></div>
+                        <button class="secondary-button" id="downloadChangeCashButton" type="button">Save Change Note</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+</main>
+<script>
+(() => {
+    const root = document.querySelector(".card");
+    const bankId = root?.dataset.bankId || "central-bank";
+    const ownerUuid = root?.dataset.ownerUuid || "";
+    const tabButtons = [...document.querySelectorAll("[data-tab-target]")];
+    const tabPanels = [...document.querySelectorAll("[data-tab-panel]")];
+    let handleFinanceTabOpened = () => {};
+    const openTab = (name) => {
+        tabButtons.forEach((button) => button.classList.toggle("active", button.dataset.tabTarget === name));
+        tabPanels.forEach((panel) => panel.classList.toggle("hidden", panel.dataset.tabPanel !== name));
+        if (name === "finance") {
+            handleFinanceTabOpened();
+        }
+    };
+    tabButtons.forEach((button) => button.addEventListener("click", () => openTab(button.dataset.tabTarget)));
+
+    const cashAmount = document.getElementById("cashAmount");
+    const createCashButton = document.getElementById("createCashButton");
+    const createCashStatus = document.getElementById("createCashStatus");
+    const createCashResult = document.getElementById("createCashResult");
+    const createCashAmount = document.getElementById("createCashAmount");
+    const createCashQr = document.getElementById("createCashQr");
+    const createCashCode = document.getElementById("createCashCode");
+    const downloadCashButton = document.getElementById("downloadCashButton");
+    const cashFiles = document.getElementById("cashFiles");
+    const chooseCashFolderButton = document.getElementById("chooseCashFolderButton");
+    const refreshCashFolderButton = document.getElementById("refreshCashFolderButton");
+    const deleteSpentCashButton = document.getElementById("deleteSpentCashButton");
+    const cashFolderPath = document.getElementById("cashFolderPath");
+    const selectedCashNotes = document.getElementById("selectedCashNotes");
+    const selectedCashTotal = document.getElementById("selectedCashTotal");
+    const consolidateAmount = document.getElementById("consolidateAmount");
+    const consolidateCashButton = document.getElementById("consolidateCashButton");
+    const consolidateCashStatus = document.getElementById("consolidateCashStatus");
+    const consolidateCashResult = document.getElementById("consolidateCashResult");
+    const consolidateCashAmount = document.getElementById("consolidateCashAmount");
+    const consolidateCashQr = document.getElementById("consolidateCashQr");
+    const consolidateCashCode = document.getElementById("consolidateCashCode");
+    const downloadConsolidatedCashButton = document.getElementById("downloadConsolidatedCashButton");
+    const changeCashResult = document.getElementById("changeCashResult");
+    const changeCashAmount = document.getElementById("changeCashAmount");
+    const changeCashQr = document.getElementById("changeCashQr");
+    const changeCashCode = document.getElementById("changeCashCode");
+    const downloadChangeCashButton = document.getElementById("downloadChangeCashButton");
+    let lastCreatedNote = null;
+    let cashNotes = [];
+    let cashDirectoryHandle = null;
+    let cashFolderScanRunning = false;
+    let shouldScanCashFolderOnFinanceOpen = false;
+    let lastConsolidatedNote = null;
+    let lastChangeNote = null;
+
+    const setStatus = (element, message, error = false) => {
+        element.textContent = message || "";
+        element.classList.toggle("error", error);
+    };
+
+    const updateDisplayedBalance = (balanceUnits) => {
+        if (!Number.isFinite(Number(balanceUnits))) {
+            return;
+        }
+        root.dataset.balance = String(Math.trunc(Number(balanceUnits)));
+        const balanceLink = document.querySelector(".balance-link");
+        if (balanceLink) {
+            balanceLink.textContent = root.dataset.balance;
+        }
+    };
+
+    const publishBalanceUpdate = (balanceUnits) => {
+        if (!Number.isFinite(Number(balanceUnits))) {
+            return;
+        }
+        updateDisplayedBalance(balanceUnits);
+        if (window.opener && !window.opener.closed) {
+            [
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+                "http://localhost:5174",
+                "http://127.0.0.1:5174",
+                "http://localhost:5175",
+                "http://127.0.0.1:5175",
+                "http://localhost:18080",
+                "http://127.0.0.1:18080"
+            ].forEach((targetOrigin) => {
+                window.opener.postMessage({
+                    type: "brickback-finance-balance-updated",
+                    balanceUnits: Math.trunc(Number(balanceUnits)),
+                    ownerUuid
+                }, targetOrigin);
+            });
+        }
+    };
+
+    publishBalanceUpdate(root?.dataset.balance);
+
+    const noteFromResponse = (response) => ({
+        type: "realworld.cash-note",
+        version: 1,
+        bankId,
+        cashNoteId: response.cashNoteId,
+        cashCode: response.cashCode,
+        amountUnits: response.amountUnits,
+        qrPng: response.cashCodeBarcodePng,
+        transactionId: response.transactionId,
+        createdAt: new Date().toISOString()
+    });
+
+    const changeNoteFromResponse = (response) => ({
+        type: "realworld.cash-note",
+        version: 1,
+        bankId,
+        cashNoteId: response.changeCashNoteId,
+        cashCode: response.changeCashCode,
+        amountUnits: response.changeUnits,
+        qrPng: response.changeCashCodeBarcodePng,
+        transactionId: response.transactionId,
+        createdAt: new Date().toISOString()
+    });
+
+    const noteFileName = (note) => `cash-note-${note.amountUnits}-${String(note.cashNoteId).slice(0, 8)}.json`;
+
+    const downloadNote = (note) => {
+        if (!note) {
+            return;
+        }
+        const blob = new Blob([JSON.stringify(note, null, 2)], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = noteFileName(note);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(link.href);
+    };
+
+    const saveNote = async (note, statusElement) => {
+        if (!note) {
+            return;
+        }
+        if (!cashDirectoryHandle || !hasCashFolderSupport()) {
+            downloadNote(note);
+            setStatus(statusElement, "Cash note downloaded. Choose a cash folder to save there by default.");
+            return;
+        }
+        if (!(await ensureCashFolderWritePermission(cashDirectoryHandle))) {
+            downloadNote(note);
+            setStatus(statusElement, "Cash folder write permission was not granted. Cash note downloaded instead.", true);
+            return;
+        }
+        const fileName = noteFileName(note);
+        const fileHandle = await cashDirectoryHandle.getFileHandle(fileName, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(JSON.stringify({ ...note, fileName: undefined, selected: undefined, financeStatus: undefined }, null, 2));
+        await writable.close();
+        note.fileName = fileName;
+        setStatus(statusElement, `Saved ${fileName} to ${cashDirectoryHandle.name}.`);
+        await scanCashFolder();
+    };
+
+    const renderNote = (note, amountEl, qrEl, codeEl) => {
+        amountEl.textContent = `${note.amountUnits} coins`;
+        qrEl.src = note.qrPng;
+        codeEl.textContent = note.cashCode;
+    };
+
+    const readResponseBody = async (response) => {
+        const text = await response.text();
+        if (!text) {
+            return {};
+        }
+        try {
+            return JSON.parse(text);
+        } catch (error) {
+            return { error: text };
+        }
+    };
+
+    const cashFolderStore = (() => {
+        const dbName = "realworld-cash";
+        const storeName = "settings";
+        const open = () => new Promise((resolve, reject) => {
+            const request = indexedDB.open(dbName, 1);
+            request.onupgradeneeded = () => request.result.createObjectStore(storeName);
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+        });
+        return {
+            get: async (key) => {
+                const db = await open();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(storeName, "readonly");
+                    const request = tx.objectStore(storeName).get(key);
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                    tx.oncomplete = () => db.close();
+                });
+            },
+            set: async (key, value) => {
+                const db = await open();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(storeName, "readwrite");
+                    const request = tx.objectStore(storeName).put(value, key);
+                    request.onsuccess = () => resolve();
+                    request.onerror = () => reject(request.error);
+                    tx.oncomplete = () => db.close();
+                });
+            }
+        };
+    })();
+
+    const hasCashFolderSupport = () => "showDirectoryPicker" in window && "indexedDB" in window;
+
+    const ensureCashFolderPermission = async (handle, requestIfNeeded = true) => {
+        if (!handle) {
+            return false;
+        }
+        const options = { mode: "read" };
+        if ((await handle.queryPermission(options)) === "granted") {
+            return true;
+        }
+        if (!requestIfNeeded) {
+            return false;
+        }
+        return (await handle.requestPermission(options)) === "granted";
+    };
+
+    const ensureCashFolderWritePermission = async (handle) => {
+        if (!handle) {
+            return false;
+        }
+        const options = { mode: "readwrite" };
+        if ((await handle.queryPermission(options)) === "granted") {
+            return true;
+        }
+        return (await handle.requestPermission(options)) === "granted";
+    };
+
+    const readCashNoteFile = async (file, fileName) => {
+        const note = JSON.parse(await file.text());
+        if (note.type !== "realworld.cash-note" || !note.cashCode || !Number.isFinite(Number(note.amountUnits))) {
+            throw new Error(`${fileName} is not a cash note file.`);
+        }
+        return {
+            ...note,
+            fileName,
+            selected: false,
+            financeStatus: null
+        };
+    };
+
+    const selectedNotes = () => cashNotes.filter((note) => note.selected);
+    const isUsableNote = (note) => note.financeStatus === "active" || !note.financeStatus;
+
+    const refreshConsolidateButton = () => {
+        const notes = selectedNotes().filter(isUsableNote);
+        const total = notes.reduce((sum, note) => sum + Number(note.amountUnits), 0);
+        selectedCashTotal.textContent = notes.length ? `Selected: ${total} coins across ${notes.length} note${notes.length === 1 ? "" : "s"}.` : "";
+        consolidateCashButton.disabled = notes.length === 0;
+        deleteSpentCashButton.disabled = !cashDirectoryHandle || !cashNotes.some((note) => note.financeStatus === "spent");
+    };
+
+    const loadCashNoteStatuses = async () => {
+        if (cashNotes.length === 0) {
+            return;
+        }
+        const response = await fetch("/profile/cash/status", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ cashCodes: cashNotes.map((note) => note.cashCode) })
+        });
+        const body = await readResponseBody(response);
+        if (!response.ok) {
+            throw new Error(body.error || `Status check failed with ${response.status}`);
+        }
+        const statuses = new Map((body.notes || []).map((note) => [note.cashCode, note]));
+        cashNotes = cashNotes.map((note) => {
+            const status = statuses.get(note.cashCode);
+            if (!status) {
+                return { ...note, financeStatus: "missing", selected: false };
+            }
+            const usable = status.status === "active";
+            return {
+                ...note,
+                cashNoteId: status.cashNoteId || note.cashNoteId,
+                amountUnits: status.amountUnits || note.amountUnits,
+                remainingUnits: status.remainingUnits,
+                financeStatus: status.status,
+                selected: usable ? note.selected : false
+            };
+        });
+    };
+
+    const setCashFolderHandle = async (handle) => {
+        cashDirectoryHandle = handle;
+        refreshCashFolderButton.disabled = !cashDirectoryHandle;
+        deleteSpentCashButton.disabled = true;
+        chooseCashFolderButton.textContent = cashDirectoryHandle ? "Change Cash Folder" : "Choose Cash Folder";
+        cashFolderPath.textContent = cashDirectoryHandle ? `Cash folder: ${cashDirectoryHandle.name}` : "No cash folder selected.";
+        if (cashDirectoryHandle && hasCashFolderSupport()) {
+            try {
+                await cashFolderStore.set("cashDirectoryHandle", cashDirectoryHandle);
+            } catch (error) {
+                setStatus(consolidateCashStatus, "Cash folder selected. Your browser may ask again after reload.");
+            }
+        }
+    };
+
+    const scanCashFolder = async (requestPermission = true) => {
+        if (cashFolderScanRunning) {
+            return;
+        }
+        if (!hasCashFolderSupport()) {
+            cashFiles.click();
+            return;
+        }
+        if (!cashDirectoryHandle) {
+            setStatus(consolidateCashStatus, "Choose your cash folder first.", true);
+            return;
+        }
+        if (!(await ensureCashFolderPermission(cashDirectoryHandle, requestPermission))) {
+            setStatus(
+                    consolidateCashStatus,
+                    requestPermission ? "Cash folder permission was not granted." : `Saved cash folder: ${cashDirectoryHandle.name}. Press Refresh to allow access.`,
+                    requestPermission
+            );
+            return;
+        }
+        cashFolderScanRunning = true;
+        shouldScanCashFolderOnFinanceOpen = false;
+        cashNotes = [];
+        setStatus(consolidateCashStatus, "Reading cash folder...");
+        try {
+            for await (const [fileName, handle] of cashDirectoryHandle.entries()) {
+                if (handle.kind !== "file" || !fileName.toLowerCase().endsWith(".json")) {
+                    continue;
+                }
+                try {
+                    cashNotes.push(await readCashNoteFile(await handle.getFile(), fileName));
+                } catch (error) {
+                    setStatus(consolidateCashStatus, error.message || `Could not read ${fileName}.`, true);
+                }
+            }
+            cashNotes.sort((left, right) => Number(right.amountUnits) - Number(left.amountUnits)
+                    || String(left.fileName).localeCompare(String(right.fileName)));
+            try {
+                await loadCashNoteStatuses();
+            } catch (error) {
+                setStatus(consolidateCashStatus, error.message || "Could not check note status.", true);
+            }
+            refreshSelectedNotes();
+            setStatus(
+                    consolidateCashStatus,
+                    cashNotes.length ? `${cashNotes.length} cash note${cashNotes.length === 1 ? "" : "s"} found.` : "No cash note files found in this folder.",
+                    cashNotes.length === 0
+            );
+        } finally {
+            cashFolderScanRunning = false;
+        }
+    };
+
+    handleFinanceTabOpened = () => {
+        if (shouldScanCashFolderOnFinanceOpen && cashDirectoryHandle) {
+            void scanCashFolder(true);
+        }
+    };
+
+    createCashButton.addEventListener("click", async () => {
+        const amountUnits = Number.parseInt(cashAmount.value, 10);
+        if (!Number.isFinite(amountUnits) || amountUnits <= 0) {
+            setStatus(createCashStatus, "Enter a positive amount.", true);
+            return;
+        }
+        createCashButton.disabled = true;
+        setStatus(createCashStatus, "Creating cash note...");
+        createCashResult.classList.add("hidden");
+        try {
+            const response = await fetch("/profile/cash", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ amountUnits })
+            });
+            const body = await readResponseBody(response);
+            if (!response.ok) {
+                throw new Error(body.error || `Request failed with ${response.status}`);
+            }
+            lastCreatedNote = noteFromResponse(body);
+            renderNote(lastCreatedNote, createCashAmount, createCashQr, createCashCode);
+            createCashResult.classList.remove("hidden");
+            publishBalanceUpdate(body.ownerBalanceUnits);
+            setStatus(createCashStatus, cashDirectoryHandle ? `Cash note created. Save it to ${cashDirectoryHandle.name}.` : "Cash note created. Save it locally.");
+        } catch (error) {
+            setStatus(createCashStatus, error.message || "Unable to create cash note.", true);
+        } finally {
+            createCashButton.disabled = false;
+        }
+    });
+    downloadCashButton.addEventListener("click", async () => {
+        try {
+            await saveNote(lastCreatedNote, createCashStatus);
+        } catch (error) {
+            setStatus(createCashStatus, error.message || "Unable to save cash note.", true);
+        }
+    });
+
+    const refreshSelectedNotes = () => {
+        selectedCashNotes.innerHTML = "";
+        cashNotes.forEach((note, index) => {
+            const usable = isUsableNote(note);
+            const item = document.createElement("li");
+            item.className = "cash-note-row";
+            item.classList.toggle("unavailable", !usable);
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = note.selected;
+            checkbox.disabled = !usable;
+            checkbox.addEventListener("change", () => {
+                cashNotes[index].selected = checkbox.checked;
+                refreshConsolidateButton();
+            });
+
+            const main = document.createElement("div");
+            main.className = "cash-note-main";
+
+            const title = document.createElement("div");
+            title.className = "cash-note-title";
+            title.textContent = note.fileName || note.cashNoteId || "Cash note";
+
+            const meta = document.createElement("div");
+            meta.className = "cash-note-meta";
+            meta.textContent = note.cashNoteId || note.cashCode;
+
+            const value = document.createElement("div");
+            value.className = "cash-note-value";
+            value.textContent = `${note.amountUnits} coins`;
+
+            const status = document.createElement("div");
+            status.className = `cash-note-status ${note.financeStatus || "unchecked"}`;
+            status.textContent = note.financeStatus || "unchecked";
+
+            main.appendChild(title);
+            main.appendChild(meta);
+            item.appendChild(checkbox);
+            item.appendChild(main);
+            item.appendChild(value);
+            item.appendChild(status);
+            selectedCashNotes.appendChild(item);
+        });
+        refreshConsolidateButton();
+    };
+
+    cashFiles.addEventListener("change", async () => {
+        cashNotes = [];
+        setStatus(consolidateCashStatus, "");
+        for (const file of cashFiles.files || []) {
+            try {
+                cashNotes.push({ ...(await readCashNoteFile(file, file.name)), selected: true });
+            } catch (error) {
+                setStatus(consolidateCashStatus, error.message || `Could not read ${file.name}.`, true);
+            }
+        }
+        try {
+            await loadCashNoteStatuses();
+        } catch (error) {
+            setStatus(consolidateCashStatus, error.message || "Could not check note status.", true);
+        }
+        refreshSelectedNotes();
+    });
+
+    chooseCashFolderButton.addEventListener("click", async () => {
+        if (!hasCashFolderSupport()) {
+            setStatus(consolidateCashStatus, "Folder picking is not available in this browser. Choose note files instead.");
+            cashFiles.click();
+            return;
+        }
+        try {
+            await setCashFolderHandle(await window.showDirectoryPicker({ mode: "readwrite" }));
+            await scanCashFolder();
+        } catch (error) {
+            if (error?.name !== "AbortError") {
+                setStatus(consolidateCashStatus, error.message || "Could not open cash folder.", true);
+            }
+        }
+    });
+
+    refreshCashFolderButton.addEventListener("click", () => {
+        void scanCashFolder(true);
+    });
+
+    deleteSpentCashButton.addEventListener("click", async () => {
+        const spentNotes = cashNotes.filter((note) => note.financeStatus === "spent" && note.fileName);
+        if (spentNotes.length === 0) {
+            setStatus(consolidateCashStatus, "No spent cash notes to delete.");
+            return;
+        }
+        if (!cashDirectoryHandle) {
+            setStatus(consolidateCashStatus, "Choose your cash folder first.", true);
+            return;
+        }
+        if (!window.confirm(`Delete ${spentNotes.length} spent cash note file${spentNotes.length === 1 ? "" : "s"} from this folder?`)) {
+            return;
+        }
+        if (!(await ensureCashFolderWritePermission(cashDirectoryHandle))) {
+            setStatus(consolidateCashStatus, "Cash folder write permission was not granted.", true);
+            return;
+        }
+        deleteSpentCashButton.disabled = true;
+        setStatus(consolidateCashStatus, "Deleting spent cash note files...");
+        let deletedCount = 0;
+        for (const note of spentNotes) {
+            try {
+                await cashDirectoryHandle.removeEntry(note.fileName);
+                deletedCount += 1;
+            } catch (error) {
+                setStatus(consolidateCashStatus, error.message || `Could not delete ${note.fileName}.`, true);
+            }
+        }
+        await scanCashFolder();
+        setStatus(consolidateCashStatus, `Deleted ${deletedCount} spent cash note file${deletedCount === 1 ? "" : "s"}.`);
+    });
+
+    consolidateCashButton.addEventListener("click", async () => {
+        const notesToConsolidate = selectedNotes().filter(isUsableNote);
+        const amountUnits = Number.parseInt(consolidateAmount.value, 10);
+        if (!Number.isFinite(amountUnits) || amountUnits <= 0) {
+            setStatus(consolidateCashStatus, "Enter a positive consolidation amount.", true);
+            return;
+        }
+        if (notesToConsolidate.length === 0) {
+            setStatus(consolidateCashStatus, "Select at least one cash note.", true);
+            return;
+        }
+        consolidateCashButton.disabled = true;
+        setStatus(consolidateCashStatus, "Consolidating selected notes...");
+        consolidateCashResult.classList.add("hidden");
+        changeCashResult.classList.add("hidden");
+        try {
+            const response = await fetch("/profile/cash/consolidate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    cashCodes: notesToConsolidate.map((note) => note.cashCode),
+                    amountUnits
+                })
+            });
+            const body = await readResponseBody(response);
+            if (!response.ok) {
+                throw new Error(body.error || `Request failed with ${response.status}`);
+            }
+            lastConsolidatedNote = noteFromResponse(body);
+            renderNote(lastConsolidatedNote, consolidateCashAmount, consolidateCashQr, consolidateCashCode);
+            consolidateCashResult.classList.remove("hidden");
+            if (body.changeUnits > 0) {
+                lastChangeNote = changeNoteFromResponse(body);
+                renderNote(lastChangeNote, changeCashAmount, changeCashQr, changeCashCode);
+                changeCashResult.classList.remove("hidden");
+            } else {
+                lastChangeNote = null;
+            }
+            publishBalanceUpdate(body.ownerBalanceUnits);
+            setStatus(consolidateCashStatus, "Consolidation complete. Save the new note" + (lastChangeNote ? " and change." : "."));
+        } catch (error) {
+            setStatus(consolidateCashStatus, error.message || "Unable to consolidate notes.", true);
+        } finally {
+            refreshConsolidateButton();
+        }
+    });
+    downloadConsolidatedCashButton.addEventListener("click", async () => {
+        try {
+            await saveNote(lastConsolidatedNote, consolidateCashStatus);
+        } catch (error) {
+            setStatus(consolidateCashStatus, error.message || "Unable to save cash note.", true);
+        }
+    });
+    downloadChangeCashButton.addEventListener("click", async () => {
+        try {
+            await saveNote(lastChangeNote, consolidateCashStatus);
+        } catch (error) {
+            setStatus(consolidateCashStatus, error.message || "Unable to save change note.", true);
+        }
+    });
+
+    (async () => {
+        if (!hasCashFolderSupport()) {
+            cashFolderPath.textContent = "Folder picking is not available here. Use the file picker fallback.";
+            chooseCashFolderButton.textContent = "Choose Cash Files";
+            return;
+        }
+        try {
+            const handle = await cashFolderStore.get("cashDirectoryHandle");
+            if (handle) {
+                await setCashFolderHandle(handle);
+                shouldScanCashFolderOnFinanceOpen = true;
+                await scanCashFolder(false);
+            } else {
+                setStatus(consolidateCashStatus, "Choose your cash folder to list saved notes.");
+            }
+        } catch (error) {
+            setStatus(consolidateCashStatus, "Choose your cash folder to list saved notes.");
+        }
+    })();
+})();
+</script>
+</body>
+</html>
